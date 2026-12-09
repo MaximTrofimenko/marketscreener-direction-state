@@ -1,0 +1,3 @@
+# Participant 1 runtime: Python 3.12 standard library only.
+# No third-party runtime dependencies are required for validation or evaluation.
+# Model/service owners add their tested, exactly pinned dependencies before release.

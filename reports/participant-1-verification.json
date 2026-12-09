@@ -1,0 +1,94 @@
+{
+  "python": "3.12.16",
+  "scope": "participant_1_cpu_smoke",
+  "verified_at_utc": "2026-12-09T16:17:33.535583Z",
+  "tests_passed": 44,
+  "passed": true,
+  "external_runtime_dependencies": [],
+  "full_team_pipeline_verified": false,
+  "missing_team_deliverables": [
+    {
+      "id": "data_and_labels",
+      "owner": "participant_2",
+      "status": "awaiting_deliverables",
+      "missing_files": [
+        "src/marketscreener/data/prepare.py"
+      ],
+      "command": [
+        "{python}",
+        "-m",
+        "marketscreener.data.prepare",
+        "--config",
+        "configs/data.json"
+      ],
+      "expected_outputs": [
+        "data/derived/labels.csv",
+        "manifests/label-definition.json"
+      ]
+    },
+    {
+      "id": "features_and_training",
+      "owner": "participant_3",
+      "status": "awaiting_deliverables",
+      "missing_files": [
+        "src/marketscreener/train.py",
+        "src/marketscreener/features.py"
+      ],
+      "command": [
+        "{python}",
+        "-m",
+        "marketscreener.train",
+        "--config",
+        "configs/training.json"
+      ],
+      "expected_outputs": [
+        "artifacts/model.joblib",
+        "manifests/feature-schema.json",
+        "manifests/model-card.json"
+      ]
+    },
+    {
+      "id": "validation_predictions",
+      "owner": "participant_3",
+      "status": "awaiting_deliverables",
+      "missing_files": [
+        "src/marketscreener/predict.py"
+      ],
+      "command": [
+        "{python}",
+        "-m",
+        "marketscreener.predict",
+        "--split",
+        "validation"
+      ],
+      "expected_outputs": [
+        "data/predictions/validation-model.csv",
+        "data/predictions/validation-majority.csv",
+        "data/predictions/validation-rules.csv"
+      ]
+    },
+    {
+      "id": "service_integration",
+      "owner": "participant_4",
+      "status": "awaiting_deliverables",
+      "missing_files": [
+        "src/marketscreener/service.py",
+        "tests/test_service_integration.py"
+      ],
+      "command": [
+        "{python}",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_service_integration.py",
+        "-v"
+      ],
+      "expected_outputs": [
+        "reports/service-integration.json"
+      ]
+    }
+  ]
+}

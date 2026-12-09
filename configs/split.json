@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "timezone": "UTC",
+  "timestamp_semantics": "bar_open",
+  "timestamp_semantics_status": "working_assumption_pending_api_example",
+  "bar_interval_ms": 60000,
+  "lookback_steps": 64,
+  "label_horizon_bars": 10,
+  "embargo_minutes_after_start": 10,
+  "train": {"start": "2026-10-01T00:00:00Z", "end": "2026-10-16T00:00:00Z"},
+  "validation": {"start": "2026-10-17T00:00:00Z", "end": "2026-10-22T00:00:00Z"},
+  "test": {"start": "2026-10-22T00:00:00Z", "end": "2026-10-28T00:00:00Z"}
+}

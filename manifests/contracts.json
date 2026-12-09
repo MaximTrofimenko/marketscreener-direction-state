@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "timeframe": "1m",
+  "lookback_steps": 64,
+  "feature_columns": ["rd_value", "open", "high", "low", "close", "volume"],
+  "class_codes": [-1, 0, 1],
+  "class_names": {"-1": "SELL_HOLD", "0": "NEUTRAL", "1": "BUY_HOLD"},
+  "input_states": ["READY", "WARMUP", "STALE", "INVALID"],
+  "prediction_statuses": ["OK", "WARMUP", "STALE", "INVALID", "MODEL_UNAVAILABLE", "ERROR"],
+  "label_columns": ["symbol", "timestamp", "label", "label_available_timestamp", "segment_id", "eligible", "exclusion_reason"],
+  "prediction_columns": ["symbol", "timestamp", "model_version", "feature_schema_version", "status", "prediction", "p_sell_hold", "p_neutral", "p_buy_hold", "reason"],
+  "sort_order": ["symbol", "timestamp"],
+  "timestamp_unit": "unix_milliseconds_utc",
+  "output_contract_status": "internal_test_contract_not_confirmed_marketscreener_api",
+  "rd_availability_status": "assumed_available_on_bar_close_not_verified_for_revisions",
+  "forbidden_model_column": "signal_barrier"
+}

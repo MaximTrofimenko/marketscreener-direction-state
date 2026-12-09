@@ -1,0 +1,21 @@
+{
+  "status": "draft",
+  "version": "direction-features-v1",
+  "lookback_steps": 64,
+  "input_columns": [
+    "rd_value",
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume"
+  ],
+  "features": [],
+  "normalization": {
+    "method": null,
+    "fit_on": "train_only",
+    "stored_with_model": true
+  },
+  "available_information": "closed_input_window_only",
+  "owner": "participant_3"
+}

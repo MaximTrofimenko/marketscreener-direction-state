@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_version": "marketscreener-2026-10-v1",
+  "files": 5698,
+  "rows": 8184077,
+  "csv_bytes": 559114538,
+  "symbols": 243,
+  "available_days": 26,
+  "missing_dates": [
+    "2026-10-16",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-10-31"
+  ],
+  "daily": {
+    "2026-10-01": {
+      "files": 191,
+      "rows": 274065,
+      "bytes": 18748628,
+      "files_with_internal_gaps": 2
+    },
+    "2026-10-02": {
+      "files": 194,
+      "rows": 277833,
+      "bytes": 18989111,
+      "files_with_internal_gaps": 0
+    },
+    "2026-10-03": {
+      "files": 195,
+      "rows": 279419,
+      "bytes": 19014755,
+      "files_with_internal_gaps": 2
+    },
+    "2026-10-04": {
+      "files": 197,
+      "rows": 282351,
+      "bytes": 19207017,
+      "files_with_internal_gaps": 2
+    },
+    "2026-10-05": {
+      "files": 199,
+      "rows": 285725,
+      "bytes": 19514034,
+      "files_with_internal_gaps": 3
+    },
+    "2026-10-06": {
+      "files": 202,
+      "rows": 290451,
+      "bytes": 19821672,
+      "files_with_internal_gaps": 202
+    },
+    "2026-10-07": {
+      "files": 205,
+      "rows": 294900,
+      "bytes": 20147822,
+      "files_with_internal_gaps": 1
+    },
+    "2026-10-08": {
+      "files": 208,
+      "rows": 298347,
+      "bytes": 20435503,
+      "files_with_internal_gaps": 1
+    },
+    "2026-10-09": {
+      "files": 211,
+      "rows": 303558,
+      "bytes": 20692824,
+      "files_with_internal_gaps": 2
+    },
+    "2026-10-10": {
+      "files": 214,
+      "rows": 305836,
+      "bytes": 20703866,
+      "files_with_internal_gaps": 2
+    },
+    "2026-10-11": {
+      "files": 216,
+      "rows": 310138,
+      "bytes": 21101289,
+      "files_with_internal_gaps": 1
+    },
+    "2026-10-12": {
+      "files": 225,
+      "rows": 321773,
+      "bytes": 22036748,
+      "files_with_internal_gaps": 7
+    },
+    "2026-10-13": {
+      "files": 229,
+      "rows": 329508,
+      "bytes": 22578016,
+      "files_with_internal_gaps": 2
+    },
+    "2026-10-14": {
+      "files": 229,
+      "rows": 329591,
+      "bytes": 22591964,
+      "files_with_internal_gaps": 169
+    },
+    "2026-10-15": {
+      "files": 229,
+      "rows": 329705,
+      "bytes": 22631815,
+      "files_with_internal_gaps": 55
+    },
+    "2026-10-17": {
+      "files": 227,
+      "rows": 325973,
+      "bytes": 22241103,
+      "files_with_internal_gaps": 0
+    },
+    "2026-10-18": {
+      "files": 227,
+      "rows": 326653,
+      "bytes": 22317599,
+      "files_with_internal_gaps": 2
+    },
+    "2026-10-19": {
+      "files": 227,
+      "rows": 324545,
+      "bytes": 22189091,
+      "files_with_internal_gaps": 225
+    },
+    "2026-10-20": {
+      "files": 226,
+      "rows": 325440,
+      "bytes": 22206226,
+      "files_with_internal_gaps": 0
+    },
+    "2026-10-21": {
+      "files": 232,
+      "rows": 333419,
+      "bytes": 22622795,
+      "files_with_internal_gaps": 2
+    },
+    "2026-10-22": {
+      "files": 234,
+      "rows": 336513,
+      "bytes": 23058343,
+      "files_with_internal_gaps": 202
+    },
+    "2026-10-23": {
+      "files": 234,
+      "rows": 336833,
+      "bytes": 23098924,
+      "files_with_internal_gaps": 126
+    },
+    "2026-10-24": {
+      "files": 236,
+      "rows": 339075,
+      "bytes": 23228575,
+      "files_with_internal_gaps": 236
+    },
+    "2026-10-25": {
+      "files": 236,
+      "rows": 339840,
+      "bytes": 23263503,
+      "files_with_internal_gaps": 0
+    },
+    "2026-10-26": {
+      "files": 237,
+      "rows": 341224,
+      "bytes": 23402918,
+      "files_with_internal_gaps": 5
+    },
+    "2026-10-27": {
+      "files": 238,
+      "rows": 341362,
+      "bytes": 23270397,
+      "files_with_internal_gaps": 4
+    }
+  },
+  "files_with_internal_gaps": 1253,
+  "internal_missing_minutes": 9525,
+  "files_with_incomplete_day": 1267,
+  "row_level_source": "independent_local_audit",
+  "raw_rows_not_included": true,
+  "dataset_manifest_sha256": "09c6153708b7bd83da639e2b99c0d1e8cda583570568c5afab2bd9fefa16be86",
+  "zero_volume_rows": 1497244,
+  "flat_ohlc_rows": 1764033,
+  "zero_volume_percent": 18.294598156884398,
+  "flat_ohlc_percent": 21.554452627950592,
+  "symbols_observed_on_all_available_days": 183,
+  "checks_passed": {
+    "sha256_all_match": true,
+    "all_files_have_expected_schema": true,
+    "no_blank_or_nonfinite_numeric_values": true,
+    "no_duplicate_symbol_timestamp": true,
+    "timestamps_ordered_within_files": true,
+    "timestamps_on_utc_minute_grid": true,
+    "symbols_and_dates_match_paths": true,
+    "ohlc_positive_consistent_volume_nonnegative": true,
+    "per_file_manifest_metrics_match": true
+  }
+}

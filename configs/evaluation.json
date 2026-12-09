@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "class_codes": [-1, 0, 1],
+  "class_names": {"-1": "SELL_HOLD", "0": "NEUTRAL", "1": "BUY_HOLD"},
+  "probability_sum_tolerance": 0.000001,
+  "event_match_max_delay_minutes": 10,
+  "confidence_bin_edges": [0.0, 0.5, 0.7, 0.9, 1.0],
+  "zero_division": 0,
+  "primary_metric": "covered.macro_f1",
+  "required_baselines": ["majority", "rules"],
+  "minimum_accuracy_for_acceptance": null
+}

@@ -1,0 +1,9 @@
+{
+  "verified_at_utc": "2026-12-09T16:27:29.786421Z",
+  "csv_files_verified": 5698,
+  "all_hashes_match": true,
+  "file_set_matches": true,
+  "supplied_manifest_sha256_matches": true,
+  "row_level_audit_repeated_in_this_command": false,
+  "note": "SHA-256 verification ties these exact CSVs to the previously audited data. Rows in the public manifest come from supplied per-file audit metadata."
+}

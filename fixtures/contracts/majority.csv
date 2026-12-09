@@ -1,0 +1,13 @@
+symbol,timestamp,model_version,feature_schema_version,status,prediction,p_sell_hold,p_neutral,p_buy_hold,reason
+TEST_A,1792238400000,majority-fixture-v1,fixture-v1,OK,0,0,1,0,
+TEST_A,1792238460000,majority-fixture-v1,fixture-v1,OK,0,0,1,0,
+TEST_A,1792238520000,majority-fixture-v1,fixture-v1,OK,0,0,1,0,
+TEST_A,1792238580000,majority-fixture-v1,fixture-v1,OK,0,0,1,0,
+TEST_A,1792238640000,majority-fixture-v1,fixture-v1,OK,0,0,1,0,
+TEST_A,1792238700000,majority-fixture-v1,fixture-v1,OK,0,0,1,0,
+TEST_A,1792238760000,majority-fixture-v1,fixture-v1,OK,0,0,1,0,
+TEST_A,1792238820000,majority-fixture-v1,fixture-v1,OK,0,0,1,0,
+TEST_B,1792238400000,majority-fixture-v1,fixture-v1,OK,0,0,1,0,
+TEST_B,1792238460000,majority-fixture-v1,fixture-v1,OK,0,0,1,0,
+TEST_B,1792238520000,majority-fixture-v1,fixture-v1,OK,0,0,1,0,
+TEST_B,1792238580000,majority-fixture-v1,fixture-v1,OK,0,0,1,0,

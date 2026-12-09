@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MarketScreener internal 1m input v1",
+  "description": "Internal test contract. Real API mapping is pending. Reference semantic checks are in contracts.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "timeframe",
+    "lookbackSteps",
+    "featureColumns",
+    "generatedAt",
+    "items"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "timeframe": {
+      "const": "1m"
+    },
+    "lookbackSteps": {
+      "const": 64
+    },
+    "featureColumns": {
+      "const": [
+        "rd_value",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ]
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "symbol",
+          "state",
+          "reason",
+          "pointsCount",
+          "windowStartTimestamp",
+          "windowEndTimestamp",
+          "timestamps",
+          "features"
+        ],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "READY",
+              "WARMUP",
+              "STALE",
+              "INVALID"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "pointsCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 64
+          },
+          "windowStartTimestamp": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "multipleOf": 60000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "windowEndTimestamp": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "multipleOf": 60000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timestamps": {
+            "type": "array",
+            "maxItems": 64,
+            "uniqueItems": true,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "multipleOf": 60000
+            }
+          },
+          "features": {
+            "type": "array",
+            "maxItems": 64,
+            "items": {
+              "type": "array",
+              "minItems": 6,
+              "maxItems": 6,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "const": "READY"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "pointsCount": {
+                  "const": 64
+                },
+                "timestamps": {
+                  "minItems": 64
+                },
+                "features": {
+                  "minItems": 64
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "reason": {
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

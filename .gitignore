@@ -24,3 +24,19 @@ venv/
 # Trained model files are delivered separately
 /artifacts/*
 !/artifacts/.gitkeep
+
+# Derived datasets, local verification and artifact build intermediates
+/data/
+/.build/
+/output/
+/reports/verification/
+/reports/smoke/
+/reports/final/
+/reports/validation/
+/reports/reproduction.json
+/reports/readiness.json
+/reports/holdout-ledger.jsonl
+*.egg-info/
+/build/
+/dist/
+node_modules/

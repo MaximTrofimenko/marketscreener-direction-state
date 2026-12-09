@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "document_pages_visually_reviewed": 4,
+  "presentation_slides_visually_reviewed": 13,
+  "presentation_font": "Arial",
+  "native_tables": 7,
+  "native_charts": 1,
+  "chart_numeric_values_match_dataset_summary": true,
+  "speaker_notes_with_sources": 13,
+  "pptx_package_integrity_findings": 0,
+  "pptx_layout_findings": 0,
+  "artifact_tool_reimport_passed": true,
+  "microsoft_powerpoint_application_opened": false,
+  "microsoft_word_application_opened": false,
+  "rendering": "Bundled LibreOffice PDF conversion and every-page image review",
+  "draft_contains_pending_model_results": true,
+  "files": {
+    "deliverables/defense-draft.pdf": {
+      "bytes": 244634,
+      "sha256": "f9bd171d006390a541ffc4e9898ea7e66c8fc90b09475ef303492f835c4a6920",
+      "pages": 13
+    },
+    "deliverables/defense-draft.pptx": {
+      "bytes": 72788,
+      "sha256": "545b474ab26330e0c5b4d3149b91395283883c8c41983307af6947342544130b"
+    },
+    "deliverables/project-report-draft.docx": {
+      "bytes": 41478,
+      "sha256": "9f00cba916b863f16268e90c4411a347ae677ee8027a9bf8a2a86c13d57e9b90"
+    },
+    "deliverables/project-report-draft.pdf": {
+      "bytes": 118233,
+      "sha256": "06cd68436eee6f03caa6c7945a3c9ffdc792994d57e57e204bdb14f23f3ac25d",
+      "pages": 4
+    }
+  }
+}

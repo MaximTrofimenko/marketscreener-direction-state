@@ -1,0 +1,23 @@
+{
+  "status": "draft",
+  "version": "direction-labels-v1",
+  "method": "fixed_horizon_return_and_persistence",
+  "horizon_bars": 10,
+  "deadband": {
+    "method": null,
+    "parameters": null
+  },
+  "persistence": {
+    "method": "fraction_of_future_closes_on_same_side",
+    "fraction": null
+  },
+  "future_data_allowed_for_labels_only": true,
+  "parameter_selection_splits": [
+    "train",
+    "validation"
+  ],
+  "label_available_timestamp": "close time of last candle used by the label generator",
+  "exclude_incomplete_future": true,
+  "exclude_gaps": true,
+  "owner": "participant_2"
+}

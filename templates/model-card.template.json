@@ -1,0 +1,16 @@
+{
+  "status": "awaiting_trained_model",
+  "model_version": null,
+  "algorithm": null,
+  "dataset_manifest": "manifests/dataset-manifest.json",
+  "split_config": "configs/split.json",
+  "feature_schema_version": null,
+  "label_definition_version": null,
+  "training_command": null,
+  "seed": 42,
+  "validation_metrics": null,
+  "final_test_metrics": null,
+  "probabilities_calibrated": null,
+  "limitations": [],
+  "owner": "participant_3"
+}
