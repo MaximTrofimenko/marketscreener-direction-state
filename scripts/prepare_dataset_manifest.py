@@ -9,6 +9,45 @@ sys.path.insert(0, str(ROOT / "src"))
 from marketscreener.common import ValidationError, load_json, sha256_file, utc_now, write_json
 
 
+AUDIT_SUMMARY_FIELDS = (
+    "zero_volume_rows", "flat_ohlc_rows", "zero_volume_percent", "flat_ohlc_percent",
+    "symbols_observed_on_all_available_days", "checks_passed",
+)
+
+
+def summarize_audit(audit, manifest):
+    """Read the original detailed audit or participant 2's compact report."""
+    if "totals" in audit:
+        if (audit["totals"]["rows"] != manifest["rows"]
+                or audit["hash_checks"]["all_match"] is not True):
+            raise ValidationError("Local independent audit does not match the supplied dataset")
+        return {
+            "row_level_source": "independent_local_audit",
+            "zero_volume_rows": audit["totals"]["zero_volume_rows"],
+            "flat_ohlc_rows": audit["totals"]["flat_ohlc_rows"],
+            "zero_volume_percent": audit["coverage"]["zero_volume_percent"],
+            "flat_ohlc_percent": audit["coverage"]["flat_ohlc_percent"],
+            "symbols_observed_on_all_available_days": audit["coverage"]["symbols_observed_on_all_26_available_days"],
+            "checks_passed": audit["checks_passed"],
+        }
+
+    hashes = audit.get("hash_checks", {})
+    if (audit.get("rows") != manifest["rows"]
+            or audit.get("files") != manifest["files_count"]
+            or audit.get("bytes") != manifest["csv_bytes"]
+            or hashes.get("all_match") is not True
+            or hashes.get("files_verified") != manifest["files_count"]):
+        raise ValidationError("Participant 2 audit does not match the supplied dataset")
+    rows = audit["rows"]
+    return {
+        "row_level_source": "participant_2_data_audit",
+        "zero_volume_rows": audit["zero_volume"],
+        "flat_ohlc_rows": audit["flat_ohlc"],
+        "zero_volume_percent": 100 * audit["zero_volume"] / rows if rows else 0.0,
+        "flat_ohlc_percent": 100 * audit["flat_ohlc"] / rows if rows else 0.0,
+    }
+
+
 def main():
     package = ROOT / "marketscreener-2026-10-v1"
     download_path = package / "manifests/2026-10-download-manifest.json"
@@ -38,8 +77,7 @@ def main():
     previous = load_json(previous_path) if previous_path.exists() else {}
     audit_path = ROOT / "reports/data-audit.json"
     audit = load_json(audit_path) if audit_path.exists() else None
-    if audit and (audit["totals"]["rows"] != manifest["rows"] or not audit["hash_checks"]["all_match"]):
-        raise ValidationError("Local independent audit does not match the supplied dataset")
+    audit_fields = summarize_audit(audit, manifest) if audit is not None else {}
     summary = {"schema_version": "1.0.0", "dataset_version": manifest["dataset_version"],
                "files": len(entries), "rows": manifest["rows"], "csv_bytes": manifest["csv_bytes"],
                "symbols": supplied["distinct_symbols"], "available_days": supplied["days_available"],
@@ -47,21 +85,16 @@ def main():
                "files_with_internal_gaps": supplied["files_with_internal_gaps"],
                "internal_missing_minutes": supplied["missing_minutes_within_file_spans"],
                "files_with_incomplete_day": supplied["files_with_incomplete_day"],
-               "row_level_source": "independent_local_audit" if audit else "supplied_verification_manifest",
+               "row_level_source": "supplied_verification_manifest",
                "raw_rows_not_included": True, "dataset_manifest_sha256": manifest_sha}
-    if audit:
-        summary["zero_volume_rows"] = audit["totals"]["zero_volume_rows"]
-        summary["flat_ohlc_rows"] = audit["totals"]["flat_ohlc_rows"]
-        summary["zero_volume_percent"] = audit["coverage"]["zero_volume_percent"]
-        summary["flat_ohlc_percent"] = audit["coverage"]["flat_ohlc_percent"]
-        summary["symbols_observed_on_all_available_days"] = audit["coverage"]["symbols_observed_on_all_26_available_days"]
-        summary["checks_passed"] = audit["checks_passed"]
-    elif previous.get("dataset_manifest_sha256") == manifest_sha:
-        for key in ["zero_volume_rows", "flat_ohlc_rows", "zero_volume_percent", "flat_ohlc_percent",
-                    "symbols_observed_on_all_available_days", "checks_passed"]:
+    # The compact report omits coverage/check details from the original audit.
+    # Retain them only when they refer to the exact same verified CSV manifest.
+    if previous.get("dataset_manifest_sha256") == manifest_sha:
+        for key in AUDIT_SUMMARY_FIELDS:
             if key in previous:
                 summary[key] = previous[key]
         summary["row_level_source"] = "retained_independent_audit_summary_for_identical_csvs"
+    summary.update(audit_fields)
     write_json(ROOT / "reports/dataset-summary.json", summary)
     integrity = {"verified_at_utc": utc_now(), "csv_files_verified": len(entries), "all_hashes_match": True,
                  "file_set_matches": True, "supplied_manifest_sha256_matches": True,
