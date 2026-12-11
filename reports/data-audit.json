@@ -1,0 +1,53 @@
+{
+  "files": 5698,
+  "bytes": 559114538,
+  "rows": 8184077,
+  "symbols": 243,
+  "invalid_values": 0,
+  "zero_volume": 1497244,
+  "flat_ohlc": 1764033,
+  "gaps": 1847,
+  "missing_minutes": 351917,
+  "gap_examples": [
+    {
+      "symbol": "0G",
+      "before": 1791312180000,
+      "after": 1791312360000
+    },
+    {
+      "symbol": "0G",
+      "before": 1792108740000,
+      "after": 1792195200000
+    },
+    {
+      "symbol": "0G",
+      "before": 1792431540000,
+      "after": 1792431780000
+    },
+    {
+      "symbol": "0G",
+      "before": 1792691460000,
+      "after": 1792691580000
+    },
+    {
+      "symbol": "0G",
+      "before": 1792834080000,
+      "after": 1792834260000
+    }
+  ],
+  "exclusion_reasons": {
+    "insufficient_history": 126583,
+    "eligible": 8037698,
+    "future_gap": 17366,
+    "insufficient_future": 2430
+  },
+  "classes": {
+    "0": 3196041,
+    "1": 2343610,
+    "-1": 2498047
+  },
+  "hash_checks": {
+    "all_match": true,
+    "files_verified": 5698
+  }
+}

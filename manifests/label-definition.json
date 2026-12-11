@@ -1,0 +1,27 @@
+{
+  "status": "frozen",
+  "version": "direction-labels-v1",
+  "method": "fixed_horizon_return_and_persistence",
+  "horizon_bars": 10,
+  "deadband": {
+    "method": "absolute_return",
+    "parameters": {
+      "fraction": 0.0005
+    }
+  },
+  "persistence": {
+    "method": "fraction_of_future_closes_on_same_side",
+    "fraction": 0.7
+  },
+  "formula": "r = close[t+H]/close[t] - 1; BUY if r > d and >= p of next H closes > close[t]; SELL if r < -d and >= p of next H closes < close[t]; otherwise NEUTRAL",
+  "timestamp_semantics": "bar_open_utc_ms",
+  "label_available_timestamp": "timestamp of last future candle + 60000",
+  "future_data_allowed_for_labels_only": true,
+  "parameter_selection_splits": [
+    "train",
+    "validation"
+  ],
+  "exclude_incomplete_future": true,
+  "exclude_gaps": true,
+  "owner": "participant_2"
+}
