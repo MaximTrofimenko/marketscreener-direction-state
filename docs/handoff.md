@@ -10,8 +10,10 @@
 и triple barrier. Выходы: data/derived/labels.csv, manifests/label-definition.json,
 отчёт о правилах и исключениях. Проверить CSV через project.py validate labels.
 
-Параметры меток согласовать с владельцем модели на train/validation. Полнота окна
-64, будущее и причины исключения должны быть проверяемы для каждого исходного ключа.
+Определение меток `direction-labels-v1` зафиксировано участником 2 по
+train/validation. Параметры, файлы передачи и порядок запуска описаны в
+`docs/participant-2-handoff.md` и `reports/data-labels.md`. Полнота окна 64,
+будущее и причины исключения проверяются для каждого исходного ключа.
 
 ## Участник 3
 

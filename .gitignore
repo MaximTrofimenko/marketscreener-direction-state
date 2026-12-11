@@ -16,10 +16,8 @@ venv/
 # Original assignment and dataset stay outside Git
 /задание_часть_*.pdf
 /marketscreener-2026-10-v1/
+/marketscreener-2026-10-v1
 /marketscreener-2026-10-v1.zip
-
-# Existing local audit includes absolute machine paths
-/reports/data-audit.json
 
 # Trained model files are delivered separately
 /artifacts/*

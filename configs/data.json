@@ -1,8 +1,9 @@
 {
-  "schema_version": "1.0.0", "status": "proposed_interface_for_participant_2",
+  "schema_version": "1.0.0", "status": "frozen_direction_labels_v1",
   "raw_directory": "marketscreener-2026-10-v1/raw/marketscreener",
   "raw_checksums": "marketscreener-2026-10-v1/manifests/2026-10-sha256sums.txt",
-  "labels_output": "data/derived/labels.csv", "lookback_steps": 64,
+  "labels_output": "data/derived/labels.csv", "history_output": "data/derived/history.csv", "lookback_steps": 64,
+  "horizon_bars": 10, "deadband_return": 0.0005, "persistence_fraction": 0.7,
   "label_definition": "manifests/label-definition.json", "preserve_raw": true,
   "fill_missing_candles": false, "forbidden_model_columns": ["signal_barrier"]
 }

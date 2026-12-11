@@ -79,6 +79,20 @@ python scripts/prepare_dataset_manifest.py
 [reports/dataset-summary.json](reports/dataset-summary.json). Полный повторный
 построчный аудит оформляет участник 2.
 
+Подготовка участника 2 читает исходный пакет в каталоге репозитория:
+
+```sh
+PYTHONPATH=src python -m marketscreener.data.prepare --config configs/data.json
+python scripts/project.py validate labels data/derived/labels.csv
+PYTHONPATH=src python -m unittest tests.test_data_prepare -v
+```
+
+Выходы: `data/derived/history.csv` (реальные свечи и `segment_id`),
+`data/derived/labels.csv` (все исходные ключи и причины исключения),
+`manifests/label-definition.json` и `reports/data-audit.json`.
+Параметры меток и отчёт о train/validation приведены в `reports/data-labels.md`.
+Исходные CSV не меняются. Производные таблицы передаются отдельно от Git.
+
 В [configs/split.json](configs/split.json) заданы единые UTC-границы. Используется
 момент готовности закрытой свечи `timestamp + 60000` при рабочей трактовке
 timestamp как начала бара. Начало интервала включается, конец исключается.
