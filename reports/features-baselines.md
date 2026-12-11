@@ -57,15 +57,34 @@ train/validation вместе с участником 4.
 Состояние обоих методов сериализуется через `baselines_bundle_state(...)` для
 включения в общий bundle.
 
+## Validation без основной модели
+
+Прогон официальным оценщиком участника 1 на eligible validation
+(1 600 697 примеров, покрытие 100%). В отчёте слот `model` временно занят
+`rules-v1`, потому что обучаемой модели ещё нет.
+
+| Метод | Macro F1 | Accuracy (e2e) | Комментарий |
+| --- | ---: | ---: | --- |
+| majority-v1 | 0.1902 | 0.3993 | Всегда NEUTRAL; высокий accuracy из-за доли NEUTRAL |
+| rules-v1 | 0.3127 | 0.3178 | Лучше majority по primary metric Macro F1 (+0.1225) |
+
+Per-class F1 rules: SELL 0.344, NEUTRAL 0.255, BUY 0.339.  
+Полный отчёт: `reports/validation-baselines/`.  
+Команда воспроизведения: `docs/participant-3-handoff.md`.
+
+Вывод для защиты: признаки и сборка окна работают на реальных данных без
+пропусков; прозрачный rules уже полезнее no-skill majority по Macro F1.
+Это не заменяет сравнение с ML участника 4 и не использует test.
+
 ## Проверки
 
 ```sh
-PYTHONPATH=src python -m unittest tests.test_features_baselines -v
+PYTHONPATH=src python -m unittest tests.test_features_baselines tests.test_baseline_export -v
 ```
 
 Покрыто: рост / падение / flat, нулевой объём, gap и смена сегмента, неизменность
 признаков при добавлении будущих строк, порядок признаков, round-trip состояния
-baseline и порядок вероятностей классов.
+baseline, экспорт CSV и порядок вероятностей классов.
 
 ## Передача дальше
 

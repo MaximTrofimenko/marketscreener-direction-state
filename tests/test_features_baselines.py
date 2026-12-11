@@ -1,5 +1,7 @@
 import copy
+import json
 import unittest
+from pathlib import Path
 
 from marketscreener.baselines import (
     MAJORITY_VERSION,
@@ -155,6 +157,23 @@ class FeatureWindowTests(unittest.TestCase):
         self.assertEqual(feature_order(), list(FEATURE_NAMES))
         self.assertEqual(len(FEATURE_NAMES), 19)
         self.assertEqual(FEATURE_SCHEMA_VERSION, "direction-features-v1")
+
+    def test_reference_vector_fixture_is_reproducible(self):
+        path = Path("fixtures/features/reference-vector.json")
+        if not path.is_file():
+            self.skipTest("reference vector fixture is not generated yet")
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        window = window_from_matrix(
+            symbol=payload["symbol"],
+            timestamps=payload["timestamps"],
+            matrix=payload["input_matrix"],
+            segment_id=payload["segment_id"],
+        )
+        vector = compute_features(window)
+        self.assertEqual(list(vector.names), payload["feature_names"])
+        self.assertEqual(len(vector.values), len(payload["feature_values"]))
+        for left, right in zip(vector.values, payload["feature_values"], strict=True):
+            self.assertAlmostEqual(left, right, places=12)
 
 
 class BaselineTests(unittest.TestCase):
