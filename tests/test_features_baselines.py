@@ -163,6 +163,7 @@ class FeatureWindowTests(unittest.TestCase):
         if not path.is_file():
             self.skipTest("reference vector fixture is not generated yet")
         payload = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(payload["data_origin"], "synthetic_fixture")
         window = window_from_matrix(
             symbol=payload["symbol"],
             timestamps=payload["timestamps"],

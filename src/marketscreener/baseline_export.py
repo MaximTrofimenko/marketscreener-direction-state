@@ -303,9 +303,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--history", type=Path, default=Path("data/derived/history.csv"))
     parser.add_argument("--split-config", type=Path, default=Path("configs/split.json"))
     parser.add_argument("--baseline-params", type=Path, default=Path("manifests/baseline-params.json"))
-    parser.add_argument("--split", choices=("train", "validation", "test"), default="validation")
+    parser.add_argument("--split", choices=("train", "validation"), default="validation",
+                        help="Development splits only; final test requires a frozen release")
     parser.add_argument("--output-dir", type=Path, default=Path("data/predictions"))
-    parser.add_argument("--reference-output", type=Path, default=Path("fixtures/features/reference-vector.json"))
+    parser.add_argument("--reference-output", type=Path, default=Path("data/derived/feature-reference.json"))
     parser.add_argument("--skip-reference", action="store_true")
     args = parser.parse_args(argv)
 

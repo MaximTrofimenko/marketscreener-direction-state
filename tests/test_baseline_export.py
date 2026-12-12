@@ -1,15 +1,22 @@
 import csv
 import tempfile
 import unittest
+import contextlib
+import io
 from pathlib import Path
 
-from marketscreener.baseline_export import export_majority_csv, export_rules_csv
+from marketscreener.baseline_export import export_majority_csv, export_rules_csv, main
 from marketscreener.baselines import MajorityBaseline, RulesBaseline
 from marketscreener.features import FEATURE_SCHEMA_VERSION, LOOKBACK_STEPS
 from marketscreener.records import read_predictions
 
 
 class BaselineExportTests(unittest.TestCase):
+    def test_cli_refuses_test_export_before_reading_any_files(self):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as caught:
+            main(["--split", "test"])
+        self.assertEqual(caught.exception.code, 2)
+
     def test_majority_and_rules_export_roundtrip(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

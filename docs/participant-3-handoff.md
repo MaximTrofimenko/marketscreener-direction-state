@@ -22,7 +22,7 @@ from marketscreener.common import load_json
 
 window = assemble_window(candles_64)          # один symbol + segment_id, без дыр
 vector = compute_features(window)             # FeatureVector
-assert list(vector.names) == FEATURE_NAMES
+assert vector.names == FEATURE_NAMES
 
 params = load_json("manifests/baseline-params.json")
 majority = MajorityBaseline.from_state(params["majority"]).predict()
@@ -32,6 +32,12 @@ rules = RulesBaseline.from_state(params["rules"]).predict_window(window)
 
 Нормализацию признаков участник 4 учит только на train и кладёт в bundle.
 Сырой вектор до нормализации всегда считает общая функция выше.
+
+`fixtures/features/reference-vector.json` содержит искусственное окно для
+публичной проверки интерфейса. Реальное окно экспортируется только локально
+в `data/derived/feature-reference.json` и передаётся внутри команды.
+CLI экспортера допускает train/validation; финальный test проводится только
+после фиксации релиза по общему протоколу.
 
 ## Воспроизведение baseline на validation
 
