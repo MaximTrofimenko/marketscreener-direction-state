@@ -8,19 +8,19 @@
       "expected_outputs": ["data/derived/labels.csv", "manifests/label-definition.json"]
     },
     {
-      "id": "features_and_training", "owner": "participant_3",
+      "id": "features_and_training", "owner": "participant_4",
       "required_files": ["src/marketscreener/train.py", "src/marketscreener/features.py"],
       "command": ["{python}", "-m", "marketscreener.train", "--config", "configs/training.json"],
       "expected_outputs": ["artifacts/model.joblib", "manifests/feature-schema.json", "manifests/model-card.json"]
     },
     {
-      "id": "validation_predictions", "owner": "participant_3",
+      "id": "validation_predictions", "owner": "participant_4",
       "required_files": ["src/marketscreener/predict.py"],
       "command": ["{python}", "-m", "marketscreener.predict", "--split", "validation"],
       "expected_outputs": ["data/predictions/validation-model.csv", "data/predictions/validation-majority.csv", "data/predictions/validation-rules.csv"]
     },
     {
-      "id": "service_integration", "owner": "participant_4",
+      "id": "service_integration", "owner": "participant_5",
       "required_files": ["src/marketscreener/service.py", "tests/test_service_integration.py"],
       "command": ["{python}", "-m", "unittest", "discover", "-s", "tests", "-p", "test_service_integration.py", "-v"],
       "expected_outputs": ["reports/service-integration.json"]

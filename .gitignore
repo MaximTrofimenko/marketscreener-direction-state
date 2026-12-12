@@ -19,6 +19,10 @@ venv/
 /marketscreener-2026-10-v1
 /marketscreener-2026-10-v1.zip
 
+# Private delivery packages contain models, real windows and prediction CSVs.
+/*-participant-*-private/
+/*-participant-*-private.zip
+
 # Trained model files are delivered separately
 /artifacts/*
 !/artifacts/.gitkeep

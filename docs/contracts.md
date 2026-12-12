@@ -80,9 +80,11 @@ schemas/prediction.schema.json описывает один результат. �
 ## Артефакты
 
 Участник 2 передаёт manifests/label-definition.json по шаблону из templates/.
-Участник 3 передаёт artifacts/model.joblib, manifests/feature-schema.json и
-manifests/model-card.json. Формат сериализации согласует с участником 4.
-Bundle включает модель, преобразования, порядок признаков и классов.
+Участник 3 передаёт manifests/feature-schema.json и параметры двух baseline.
+Участник 4 передаёт artifacts/model.joblib, manifests/model-manifest.json и
+manifests/model-card.json. Bundle включает модель, преобразования, порядок
+признаков/классов и состояния обоих baseline. Его загрузку использует участник 5.
+Проверка переданной модели: [model-inference.md](model-inference.md).
 
 Шаблоны имеют статус draft. Перед релизом определения переводятся в frozen с
 явными версиями после реализации и проверки. Статус не заменяет проверку.
