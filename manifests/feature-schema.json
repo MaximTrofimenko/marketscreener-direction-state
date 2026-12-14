@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "frozen",
   "version": "direction-features-v1",
   "lookback_steps": 64,
   "input_columns": [
@@ -30,97 +30,143 @@
     {
       "name": "ret_1",
       "formula": "close[-1]/close[-2] - 1",
-      "depends_on": ["close"]
+      "depends_on": [
+        "close"
+      ]
     },
     {
       "name": "ret_3",
       "formula": "close[-1]/close[-4] - 1",
-      "depends_on": ["close"]
+      "depends_on": [
+        "close"
+      ]
     },
     {
       "name": "ret_5",
       "formula": "close[-1]/close[-6] - 1",
-      "depends_on": ["close"]
+      "depends_on": [
+        "close"
+      ]
     },
     {
       "name": "ret_10",
       "formula": "close[-1]/close[-11] - 1",
-      "depends_on": ["close"]
+      "depends_on": [
+        "close"
+      ]
     },
     {
       "name": "ret_20",
       "formula": "close[-1]/close[-21] - 1",
-      "depends_on": ["close"]
+      "depends_on": [
+        "close"
+      ]
     },
     {
       "name": "ret_32",
       "formula": "close[-1]/close[-33] - 1",
-      "depends_on": ["close"]
+      "depends_on": [
+        "close"
+      ]
     },
     {
       "name": "mean_ret_1",
       "formula": "mean_i=1..63 (close[i]/close[i-1] - 1)",
-      "depends_on": ["close"]
+      "depends_on": [
+        "close"
+      ]
     },
     {
       "name": "std_ret_1",
       "formula": "population_std of one-bar close returns inside the window",
-      "depends_on": ["close"]
+      "depends_on": [
+        "close"
+      ]
     },
     {
       "name": "mean_range_pct",
       "formula": "mean((high-low)/close) over the window",
-      "depends_on": ["high", "low", "close"]
+      "depends_on": [
+        "high",
+        "low",
+        "close"
+      ]
     },
     {
       "name": "mean_body_pct",
       "formula": "mean(abs(close-open)/close) over the window",
-      "depends_on": ["open", "close"]
+      "depends_on": [
+        "open",
+        "close"
+      ]
     },
     {
       "name": "last_range_pct",
       "formula": "(high[-1]-low[-1])/close[-1]",
-      "depends_on": ["high", "low", "close"]
+      "depends_on": [
+        "high",
+        "low",
+        "close"
+      ]
     },
     {
       "name": "last_body_pct",
       "formula": "abs(close[-1]-open[-1])/close[-1]",
-      "depends_on": ["open", "close"]
+      "depends_on": [
+        "open",
+        "close"
+      ]
     },
     {
       "name": "vol_ret_1",
       "formula": "volume[-1]/volume[-2] - 1",
-      "depends_on": ["volume"]
+      "depends_on": [
+        "volume"
+      ]
     },
     {
       "name": "vol_rel_mean",
       "formula": "volume[-1]/mean(volume) - 1",
-      "depends_on": ["volume"]
+      "depends_on": [
+        "volume"
+      ]
     },
     {
       "name": "rd_last",
       "formula": "rd_value[-1]",
-      "depends_on": ["rd_value"]
+      "depends_on": [
+        "rd_value"
+      ]
     },
     {
       "name": "rd_delta_1",
       "formula": "rd_value[-1] - rd_value[-2]",
-      "depends_on": ["rd_value"]
+      "depends_on": [
+        "rd_value"
+      ]
     },
     {
       "name": "rd_delta_5",
       "formula": "rd_value[-1] - rd_value[-6]",
-      "depends_on": ["rd_value"]
+      "depends_on": [
+        "rd_value"
+      ]
     },
     {
       "name": "rd_delta_10",
       "formula": "rd_value[-1] - rd_value[-11]",
-      "depends_on": ["rd_value"]
+      "depends_on": [
+        "rd_value"
+      ]
     },
     {
       "name": "close_loc",
       "formula": "0.5 if high[-1]==low[-1] else (close[-1]-low[-1])/(high[-1]-low[-1])",
-      "depends_on": ["high", "low", "close"]
+      "depends_on": [
+        "high",
+        "low",
+        "close"
+      ]
     }
   ],
   "normalization": {
