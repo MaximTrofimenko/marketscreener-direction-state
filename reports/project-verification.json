@@ -1,0 +1,70 @@
+{
+  "python": "3.12.16",
+  "tests_passed": 120,
+  "skipped_tests": 0,
+  "passed": true,
+  "full_reproduction": {
+    "passed": true,
+    "git_commit": "89b9906a5054a91078a18dd109a1e64337e50f5e",
+    "steps": [
+      {
+        "id": "participant_1_tests",
+        "returncode": 0
+      },
+      {
+        "id": "data_and_labels",
+        "returncode": 0
+      },
+      {
+        "id": "features_and_training",
+        "returncode": 0
+      },
+      {
+        "id": "validation_predictions",
+        "returncode": 0
+      },
+      {
+        "id": "service_integration",
+        "returncode": 0
+      },
+      {
+        "id": "independent_validation_evaluation",
+        "returncode": 0
+      }
+    ],
+    "raw_files_verified": 5698,
+    "raw_rows": 8184077,
+    "train_examples": 4461767,
+    "validation_examples": 1600697,
+    "selected_candidate": "boosting-rd",
+    "validation_macro_f1": 0.48178115117475134,
+    "same_selected_candidate": true,
+    "same_validation_confusion_matrix": true,
+    "retrained_artifact_sha256": "8ae2700789575db694bd1347a045b87cc3929468868462c8d141253342ae9298",
+    "note": "A separate development checkout was used. The retrained artifact has its own serialization/environment metadata; the released original artifact was preserved."
+  },
+  "service": {
+    "real_windows": 23,
+    "offline_csv_comparisons": 20,
+    "scenarios": 11,
+    "local_receiver_only": true
+  },
+  "final_test": {
+    "passed": true,
+    "expected_examples": 1970128,
+    "release": "manifests/releases/direction-v1.json",
+    "first_evaluation": true
+  },
+  "human_checks_pending": [
+    "Names and actual contribution approved by team",
+    "Participant 6 rehearsal",
+    "Independent teammate installation",
+    "External API compatibility when available"
+  ],
+  "final_smoke": {
+    "passed": true,
+    "tests": 120,
+    "skipped": 0,
+    "test_fix": "Logging regression checks JSON fields, including a forced duration equal to a fixture price."
+  }
+}

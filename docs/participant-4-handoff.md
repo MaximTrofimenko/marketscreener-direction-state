@@ -27,7 +27,7 @@ $env:PYTHONPATH = "src"
 py -3.12 scripts/bootstrap.py
 $python = ".\.venv\Scripts\python.exe"
 & $python -m ensurepip
-& $python -m pip install -r requirements.txt
+& $python -m pip install -r requirements.txt -r requirements-test.txt
 & $python -m pip check
 & $python scripts/project.py reproduce --mode smoke
 ```
@@ -39,7 +39,7 @@ python3.12 scripts/bootstrap.py
 . .venv/bin/activate
 export PYTHONPATH=src
 python -m ensurepip
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt -r requirements-test.txt
 python -m pip check
 python scripts/project.py reproduce --mode smoke
 ```
@@ -131,8 +131,7 @@ python scripts/verify_participant4.py
 
 Обучение включает первичный экспорт и проверку общим оценщиком. Отдельная
 команда `predict` пересчитывает прогнозы из сохранённого файла. Она нужна и
-для общего `configs/pipeline.json`. В нём сохранилась прежняя нумерация
-владельцев, команды совместимы с распределением на шесть участников.
+для общего `configs/pipeline.json`. В нём указаны актуальные владельцы обучения и сервиса.
 При наличии релиза в `manifests/releases/` используйте отдельную копию для
 экспериментов. Повторять обучение поверх зафиксированного артефакта нельзя.
 
@@ -187,7 +186,7 @@ python scripts/project.py evaluate --labels data/derived/labels.csv --prediction
 ### После фиксации релиза
 
 Это отдельный этап **только по запросу тимлида**. Участник 3 и тимлид
-подтверждают схему и переводят её статус из draft в frozen. Сама смена
+подтвердили схему и перевели её статус в frozen. Сама смена
 статуса не меняет контрольный отпечаток формул в загрузчике. Любые изменения
 содержания требуют повторного согласования. После проверки сервиса участник 1
 выполняет [протокол freeze](final-evaluation.md) для `direction-v1`,

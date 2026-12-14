@@ -1,179 +1,102 @@
-# MarketScreener
+# MarketScreener — направление рынка на 1m
 
-Часть 1: определение состояния рынка на минутных данных с классами
-`SELL_HOLD = -1`, `NEUTRAL = 0`, `BUY_HOLD = 1`.
-
-Готова инфраструктура участника 1: контракты, временное разбиение, независимая
-оценка, фиксация релиза, проверки и материалы сдачи. Участник 3 подготовил
-признаки и два baseline, участник 4 обучил модель на 1m и проверил её на
-validation. Сервис подключает участник 5. Финальная оценка на test ещё не
-проводилась. Искусственные примеры в `fixtures/contracts/` проверяют код.
+Учебный проект, часть 1. Вход — 64 закрытые минутные свечи с RD и OHLCV.
+Выход — SELL_HOLD (-1), NEUTRAL (0) или BUY_HOLD (1), вероятности и версии.
+Команда включает роли тимлида, подготовки данных, разработки признаков,
+моделирования, сервиса и основного докладчика.
 
 ## Быстрый запуск
 
-Поддерживается Python 3.12. Проверенная версия в `.python-version`: 3.12.16.
-Инструменты проверки, разбиения и оценки используют стандартную библиотеку.
+Python 3.12, проверенная версия 3.12.16. CPU, без GPU.
 
 ```sh
-python3 scripts/bootstrap.py
+python3.12 scripts/bootstrap.py
 .venv/bin/python -m ensurepip
-.venv/bin/python -m pip install -r requirements-test.txt
+.venv/bin/python -m pip install -r requirements.txt -r requirements-test.txt
+.venv/bin/python -m pip check
 .venv/bin/python scripts/project.py reproduce --mode smoke
 ```
 
-Bootstrap использует доступный Python 3.12, включая штатный runtime Codex.
-Если его нет, сообщает, какую версию установить. Существующее окружение другой
-версии не перезаписывается. Обычная альтернатива: `python3.12 -m venv .venv --without-pip`.
+В Windows использовать `.venv\Scripts\python.exe` вместо `.venv/bin/python`.
+Далее `python` — интерпретатор подготовленного окружения. Если команда запускается
+через `-m marketscreener...`, задать `PYTHONPATH=src` (PowerShell: `$env:PYTHONPATH="src"`).
+Без приватной модели и данных сквозные тесты пропускаются. Полная локальная
+проверка требует файлы, перечисленные ниже. Искусственные fixtures проверяют код.
 
-В Windows используется `.venv\Scripts\python.exe`. Проверки участника 1
-работают без сторонних пакетов; тесты схем сервиса требуют `requirements-test.txt`.
-Для модельных тестов и инференса установите зависимости по инструкции ниже.
+## Приватные файлы
 
-## Модель направления 1m · участник 4
+В Git хранятся исходники, конфигурации, схемы, агрегированные отчёты и инструкции.
+Исходный датасет, модель, реальные окна и CSV прогнозов передаются отдельно.
 
-[Порядок запуска для Windows и Linux, передача модели и протокол test](docs/participant-4-handoff.md)
-· [Результаты validation и ограничения](reports/model-card.md)
-· [Материалы для защиты](docs/participant-4-defense.md).
-
-В активированном окружении Python 3.12 из корня проекта:
-
-```sh
-python -m ensurepip
-python -m pip install -r requirements.txt
-python scripts/participant4_demo.py
-```
-
-Для проверки переданного комплекта без датасета разместите доверенные
-`model.joblib` и `validation-replay.json` в `artifacts/` и запустите
-`python scripts/verify_participant4.py`. Для нового обучения в отдельной
-копии с `data/derived/history.csv` и `labels.csv` выполните:
-
-```sh
-PYTHONPATH=src python -m marketscreener.train --config configs/training.json
-PYTHONPATH=src python -m marketscreener.predict --split validation
-```
-
-## Структура проекта
-
-| Папка | Назначение |
+| Файл или каталог | Назначение |
 | --- | --- |
-| `src/` | Загрузка данных, разметка, признаки, обучение, оценка и сервис |
-| `configs/` | Настройки данных, разметки, разбиения и моделей |
-| `tests/` | Автоматические проверки |
-| `fixtures/` | Небольшие тестовые входы и ожидаемые результаты |
-| `manifests/` | Версии, схемы и контрольные суммы |
-| `reports/` | Отчёты об аудите, экспериментах, оценке и интеграции |
-| `artifacts/` | Локальные артефакты обученных моделей |
+| `marketscreener-2026-10-v1/` | Неизменённый исходный пакет с контрольными суммами |
+| `data/derived/history.csv`, `labels.csv` | История и метки, результат подготовки данных |
+| `artifacts/model.joblib` | Доверенный обученный артефакт direction-v1 |
+| `artifacts/validation-replay.json` | Реальные validation-окна и эталонные ответы |
+| `data/predictions/validation-*.csv`, `test-*.csv` | Прогнозы модели и двух baseline |
 
-## Основные команды
+SHA-256 выбранной модели:
+`8ec512305094150a31c0535acb4be8751ac76194c40abb3610f1089645e98881`.
+Для загрузки использовать только переданный командой артефакт.
 
-Команды выполняются из корня проекта. Далее `python` означает интерпретатор
-подготовленного окружения.
-
-```sh
-python scripts/project.py validate split configs/split.json
-python scripts/project.py validate labels fixtures/contracts/labels.csv
-python scripts/project.py validate predictions fixtures/contracts/model.csv
-python scripts/project.py validate request fixtures/contracts/ready-request.json --now 2026-10-17T12:01:00Z
-python scripts/project.py status
-```
-
-`status` возвращает код 2, пока отсутствуют результаты остальных участников.
-Это диагностика незавершённой интеграции. Проверка готовности не выдаёт прогноз.
-
-Проверка оценщика на искусственных примерах:
+## Сервис и демонстрация
 
 ```sh
-python scripts/project.py evaluate --labels fixtures/contracts/labels.csv --predictions fixtures/contracts/model.csv --majority fixtures/contracts/majority.csv --rules fixtures/contracts/rules.csv --run-kind fixture_smoke --output reports/smoke/example
+PYTHONPATH=src python -m marketscreener.service --config configs/service.json
+# Для исторической демонстрации:
+PYTHONPATH=src python -m marketscreener.service --now 2026-10-17T12:01:00Z
+curl http://127.0.0.1:8080/health
+curl http://127.0.0.1:8080/ready
+curl -X POST http://127.0.0.1:8080/predict --data-binary @fixtures/contracts/ready-request.json
 ```
 
-Выходы: `evaluation.json` и `evaluation.md`. Повторная запись в тот же каталог
-запрещена по умолчанию. Для повторной development-проверки явно указать `--overwrite`.
-Отчёт помечается как проверка на искусственных данных.
+Публичный запрос — искусственное окно TEST_A. Для реальных окон используйте
+приватный replay и [сценарий демонстрации](docs/demo.md).
+Ошибочное окно даёт отказ без класса. Плохой заголовок или дубль пакета — HTTP 400
+до обработки. Неподтверждённая доставка — HTTP 503, повтор безопасен по ключу.
+Пустой WARMUP содержит null timestamps, OK требует корректные целые метки времени.
+Внешний API пока не предоставлен: проверена работа с локальным SQLite-получателем.
+[Подробная инструкция сервиса](docs/service.md).
 
-## Данные и разбиение
+## Полное воспроизведение
 
-Исходный пакет хранится отдельно от Git в `marketscreener-2026-10-v1/`.
-CSV не изменяются. Повторная проверка SHA-256 и переносимый манифест:
-
-```sh
-python scripts/prepare_dataset_manifest.py
-```
-
-Количество строк берётся из поставленного манифеста, связанного с CSV контрольными
-суммами. Независимый построчный аудит выполнен ранее. Его общая сводка:
-[reports/dataset-summary.json](reports/dataset-summary.json). Полный повторный
-построчный аудит оформляет участник 2.
-
-Подготовка участника 2 читает исходный пакет в каталоге репозитория:
-
-```sh
-PYTHONPATH=src python -m marketscreener.data.prepare --config configs/data.json
-python scripts/project.py validate labels data/derived/labels.csv
-PYTHONPATH=src python -m unittest tests.test_data_prepare -v
-```
-
-Выходы: `data/derived/history.csv` (реальные свечи и `segment_id`),
-`data/derived/labels.csv` (все исходные ключи и причины исключения),
-`manifests/label-definition.json` и `reports/data-audit.json`.
-Параметры меток и отчёт о train/validation приведены в `reports/data-labels.md`.
-Исходные CSV не меняются. Производные таблицы передаются отдельно от Git.
-
-В [configs/split.json](configs/split.json) заданы единые UTC-границы. Используется
-момент готовности закрытой свечи `timestamp + 60000` при рабочей трактовке
-timestamp как начала бара. Начало интервала включается, конец исключается.
-
-| Выборка | Начало UTC | Конец UTC, не включается |
-| --- | --- | --- |
-| Train | 2026-10-01 00:00 | 2026-10-16 00:00 |
-| Validation | 2026-10-17 00:00 | 2026-10-22 00:00 |
-| Test | 2026-10-22 00:00 | 2026-10-28 00:00 |
-
-Первые 10 минут validation/test составляют embargo. Примеры, у которых
-label_available_timestamp достигает конца интервала или выходит за него,
-исключаются. Подробности: [временная валидация](docs/temporal-validation.md).
-
-## Подключение команды
-
-Будущие модули, команды и выходы описаны в [configs/pipeline.json](configs/pipeline.json).
-Порядок передачи: [docs/handoff.md](docs/handoff.md).
+В отдельной копии до фиксации релиза, с исходным пакетом:
 
 ```sh
 python scripts/project.py reproduce --mode full
 ```
 
-Полный запуск проверяет наличие модулей, затем выполняет подготовку данных,
-обучение, validation-прогнозы, интеграционный тест и независимую оценку.
-Сейчас возвращает код 2 с перечнем недостающих модулей. Финальный test
-автоматически не запускается. Реальная модель не заменяется заглушкой.
+Команда выполняет тесты, аудит и разметку, обучение четырёх кандидатов,
+validation-прогнозы, реальную интеграцию и независимую validation-оценку.
+Она создаёт новый артефакт обучения. Для выбранного релиза использовать
+переданную модель и её манифест. В копии с релизом повторное обучение блокируется;
+создайте новую development-копию. Test автоматически в full не запускается.
 
-## Независимая оценка
+Для воспроизведения финальной оценки уже выбранного решения:
 
-Оценщик читает отсортированные CSV потоково. Проверяет дубли, порядок, версии,
-классы и вероятности. Ожидаемый индекс задают метки и конфигурация. Пропущенные
-ответы и отказы учитываются в покрытии и сквозной оценке. Лишние прогнозы дают ошибку.
+```sh
+python scripts/project.py verify-release manifests/releases/direction-v1.json
+PYTHONPATH=src python -m marketscreener.predict --split test --release manifests/releases/direction-v1.json
+python scripts/project.py evaluate --labels data/derived/labels.csv --predictions data/predictions/test-model.csv --majority data/predictions/test-majority.csv --rules data/predictions/test-rules.csv --split test --run-kind final_holdout --release manifests/releases/direction-v1.json --output reports/final/direction-v1
+```
 
-Форматы: [docs/contracts.md](docs/contracts.md). Формулы:
-[docs/metrics.md](docs/metrics.md). Фиксация модели и финальный test:
-[docs/final-evaluation.md](docs/final-evaluation.md).
+Используйте новый каталог результата. Изменение замороженного кода или входов
+потребует нового релиза. После просмотра test параметры не подбираются.
+[Протокол финальной оценки](docs/final-evaluation.md).
 
-Внешний API пока не подтверждён. `schemas/` описывает внутренний тестовый контракт.
-`NEUTRAL` и низкая уверенность модели отличаются от ошибки обработки.
+## Материалы
 
-## Материалы для команды
+- [Итоговый отчёт](docs/project-report.md), Word/PDF в `deliverables/`.
+- [Результаты модели на validation](reports/model-card.md).
+- [Сводка финальной оценки](reports/final-evaluation.md).
+- [Состояние задач всей команды](docs/team-status.md).
+- [Текст доклада](docs/defense-script.md), [вопросы и ответы](docs/defense-qa.md).
+- [Передача и комплект сдачи](docs/handoff.md).
+- [Контракты](docs/contracts.md), [метрики](docs/metrics.md), [временная валидация](docs/temporal-validation.md).
+- [Задачи участников 1–6](docs/tasks/participant-1.md).
 
-- [Правила работы](CONTRIBUTING.md)
-- [Статус задач участника 1](docs/participant-1-status.md)
-- [Рабочий отчёт](docs/project-report.md)
-- [Сценарий защиты](docs/defense-notes.md)
-- [Отчёт Word](deliverables/project-report-draft.docx)
-- [Презентация PowerPoint](deliverables/defense-draft.pptx)
-- [Презентация PDF](deliverables/defense-draft.pdf)
-
-Отчёт и презентация остаются черновиками до получения реальных метрик,
-результата сквозного теста, имён и фактического вклада участников.
-
-Пересборка Word использует отдельный `requirements-authoring.txt` и команду
-`scripts/build_report.py`. Пересборка презентации использует штатный runtime
-Codex Artifact Tool и `scripts/build_presentation.mjs`. Это необязательные
-зависимости авторинга, они не нужны для запуска оценщика или чтения готовых файлов.
+Части 2–5, другие таймфреймы и реальные торговые заявки в текущий объём не входят.
+Один месяц данных и исторический RD ограничивают переносимость результатов.
+Вероятности модели не калиброваны. Отчёты по состояниям отдельно показывают
+ложные переключения и задержку: одного Macro F1 недостаточно.

@@ -203,11 +203,17 @@ class ServiceTests(unittest.TestCase):
         self.assertTrue(error)
 
     def test_logs_have_ids_but_no_candles(self):
-        with self.assertLogs("marketscreener.service", level="INFO") as logs:
-            result = self.one()
+        # A valid duration such as 1.0 ms may equal a price in the artificial fixture.
+        with patch("marketscreener.service.time.perf_counter", side_effect=[0.0, 0.001]):
+            with self.assertLogs("marketscreener.service", level="INFO") as logs:
+                result = self.one()
         text = "\n".join(logs.output)
         self.assertIn(result["processing_id"], text)
-        self.assertNotIn(str(self.request["items"][0]["features"][0][1]), text)
+        allowed = {"event", "processing_id", "duplicate", "symbol", "window_end_timestamp",
+                   "model_version", "status", "reason", "duration_ms"}
+        for line in logs.output:
+            event = json.loads(line.split(":", 2)[2])
+            self.assertLessEqual(set(event), allowed)
 
 
 class DeliveryTests(unittest.TestCase):
