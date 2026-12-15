@@ -100,6 +100,7 @@ python scripts/project.py evaluate --labels data/derived/labels.csv --prediction
 - [Состояние задач всей команды](docs/team-status.md).
 - [Текст доклада](docs/defense-script.md), [вопросы и ответы](docs/defense-qa.md).
 - [Исправления по ревью и сглаживание](reports/review-fixes.md).
+- [Сравнение моделей по типам ошибок](reports/model-comparison.md).
 - [Передача и комплект сдачи](docs/handoff.md).
 - [Контракты](docs/contracts.md), [метрики](docs/metrics.md), [временная валидация](docs/temporal-validation.md).
 - [Задачи участников 1–6](docs/tasks/participant-1.md).
