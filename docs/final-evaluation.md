@@ -1,47 +1,31 @@
 # Финальная независимая оценка
 
-Реальная оценка ожидает разметку, модель и оба baseline. Команда evaluate
-блокирует test без зафиксированного релиза.
+Первый test direction-v1 выполнен после фиксации релиза. Результаты находятся
+в `reports/final-evaluation.md`, машиночитаемая сводка — `reports/final-summary.json`.
+Параметры после test не менялись. Определения меток и признаков имеют status=frozen.
 
-## Перед фиксацией
+## Воспроизведение
 
-Участники 2 и 3 завершают выбор решения на train/validation. Участник 4 подтверждает
-сквозной сценарий с этой моделью. Все зависимости точно фиксируются, определения
-признаков и разметки имеют status=frozen и версии. Артефакт включает преобразования.
-labels.csv содержит все исходные ключи и документированные исключения.
-
-## Зафиксировать релиз
-
-После получения реальных файлов выполнить:
+Получить точные приватные файлы модели, истории, меток и прогнозов, установить
+окружение по README. В неизменённой копии сначала выполнить:
 
 ```sh
-python scripts/project.py freeze --labels data/derived/labels.csv --model-artifact artifacts/model.joblib --feature-schema manifests/feature-schema.json --label-definition manifests/label-definition.json --model-version direction-v1 --majority-version majority-v1 --rules-version rules-v1 --output manifests/releases/direction-v1.json
 python scripts/project.py verify-release manifests/releases/direction-v1.json
 ```
 
-Версии в примере заменить реальными. Фиксируются SHA-256 меток, модели,
-определений, исходников, схем и конфигураций, а также Git commit. Добавление нового
-исходника тоже считается изменением. Manifest не перезаписывается.
-
-## Получить test-прогнозы и оценить
-
-Участник 3 запускает генератор на test без подбора параметров и передаёт три CSV.
-Оценщик проверяет версии, хеши, ожидаемый индекс и полноту сравнения.
+Релиз проверяет SHA-256 модели, меток, определений, исходников, конфигураций и
+схем. Манифест модели дополнительно проверяет SHA-256 истории. Сохранённые файлы
+нельзя пересохранять с другими окончаниями строк. Затем воспроизвести прогнозы:
 
 ```sh
-python scripts/project.py evaluate --labels data/derived/labels.csv --predictions data/predictions/test-model.csv --majority data/predictions/test-majority.csv --rules data/predictions/test-rules.csv --split test --run-kind final_holdout --release manifests/releases/direction-v1.json --output reports/final/direction-v1
+PYTHONPATH=src python -m marketscreener.predict --split test --release manifests/releases/direction-v1.json
+python scripts/project.py evaluate --labels data/derived/labels.csv --predictions data/predictions/test-model.csv --majority data/predictions/test-majority.csv --rules data/predictions/test-rules.csv --split test --run-kind final_holdout --release manifests/releases/direction-v1.json --output reports/final/reproduction
 ```
 
-Выходы: evaluation.json и evaluation.md. Receipt содержит хеши релиза и прогнозов.
-История хранится в reports/holdout-ledger.jsonl и передаётся с итоговыми материалами.
-Это протокол воспроизводимости, а не технический запрет читать данные вне инструмента.
+Выходной каталог должен быть новым. Для точного воспроизведения сохранить журнал
+`reports/holdout-ledger.jsonl`. Идентичный повтор разрешён; изменённые входы требуют
+нового релиза, причины повтора и честного раскрытия предыдущих запусков.
+Подбор по уже просмотренному test нарушает независимость даже при наличии журнала.
 
-## Повторная оценка
-
-Повтор с теми же хешами разрешён как воспроизведение. Изменённый повтор требует
-нового каталога и `--rerun-reason` с конкретной причиной. Причина и число предыдущих
-запусков остаются в ledger. Настройка по просмотренному test нарушает независимость
-даже при наличии записи. Такой результат обозначается как исследовательский,
-после чего согласуется новый нетронутый период.
-
-Если baseline лучше, отчёт сохраняет сравнение и объясняет ограничения.
+Обучение и исследования проводить в отдельной development-копии без релиза.
+Для следующих улучшений нужен новый отложенный период.

@@ -80,8 +80,9 @@ schemas/prediction.schema.json описывает один результат. �
 ## Артефакты
 
 Участник 2 передаёт manifests/label-definition.json по шаблону из templates/.
-Участник 3 передаёт artifacts/model.joblib, manifests/feature-schema.json и
-manifests/model-card.json. Формат сериализации согласует с участником 4.
+Владелец признаков передаёт manifests/feature-schema.json. Владелец модели
+передаёт artifacts/model.joblib и manifests/model-card.json. Формат сериализации
+согласован с владельцем сервиса.
 Bundle включает модель, преобразования, порядок признаков и классов.
 
 Шаблоны имеют статус draft. Перед релизом определения переводятся в frozen с

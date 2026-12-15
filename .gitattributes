@@ -1,0 +1,14 @@
+# Keep release hashes reproducible on Windows, Linux and macOS.
+*.py text eol=lf
+*.json text eol=lf
+*.mjs text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+requirements*.txt text eol=lf
+.python-version text eol=lf
+*.docx binary
+*.pptx binary
+*.pdf binary
+*.png binary

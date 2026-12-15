@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "frozen_at_utc": "2026-12-14T13:30:29.940948Z",
+  "git_commit": "436ace3b13e2446c01ea44216c76fe9b15c34d4e",
+  "purpose": "real_holdout_release",
+  "model_version": "direction-v1",
+  "baseline_versions": {
+    "majority": "majority-v1",
+    "rules": "rules-v1"
+  },
+  "artifacts": {
+    "labels": {
+      "path": "data/derived/labels.csv",
+      "sha256": "45d035bddac197cd3a49e0f7a39cb953a82d48cfc3ce710d14471f5b2d09974c",
+      "bytes": 427904353
+    },
+    "model_artifact": {
+      "path": "artifacts/model.joblib",
+      "sha256": "8ec512305094150a31c0535acb4be8751ac76194c40abb3610f1089645e98881",
+      "bytes": 181219
+    },
+    "feature_schema": {
+      "path": "manifests/feature-schema.json",
+      "sha256": "d904f53560c4e9237f2494944d5bcaa90c4372cf0770744536e596c40c4f19bb",
+      "bytes": 4026
+    },
+    "label_definition": {
+      "path": "manifests/label-definition.json",
+      "sha256": "296956fc73e3093924ba16582c22184e36552f028989c1ad9715876a9e7067c6",
+      "bytes": 830
+    }
+  },
+  "source_hashes": {
+    ".python-version": "a05e0074505ce29f25abf3aebe4f7218d28e98411822f199e3272740be4e363c",
+    "configs/data.json": "29ab1af8fd14e7d406b0b3aabfde093660da427793395ad858449d54fdecb57a",
+    "configs/evaluation.json": "49cddd2aa11466cb385dab5869749929fb96f7063ccca33c1fb87712de64bfa7",
+    "configs/pipeline.json": "409ca9a4837abb1f788c6c5470da05b4b6c12c39a8717c9e6a57238cdad9418d",
+    "configs/service.json": "a03e3a7950b9415d2ed89e50ae303ed37e85079d69254ee9f3b7e33ab10436e3",
+    "configs/split.json": "1a8acece2b2fdff565d7d7115ae17707f38b3e7240f6fdd0c8b6efcea2f98ea6",
+    "configs/training.json": "680c44b418dee4e542f6aed856344b2108774d5943d478827e5e19637ec65789",
+    "manifests/contracts.json": "7b419d3b0fd814a9362660b7dda55d87795c3322a2492c246050263d7711a17c",
+    "pyproject.toml": "b6444b530b72d6ea7e733ad350ec889704bf78f7b9d191770469865028deb458",
+    "requirements.txt": "28f16185ba60583511325ec7f0f7cb23c8bb64b9bf3cdd2261e50aaaf9395e28",
+    "schemas/input.schema.json": "49541778df4fc09120d001bdad59b8e36bb58b2fe77b3f23fe08c921659a9350",
+    "schemas/prediction.schema.json": "c52c8088704b14023128ecacad56c97f5a4017dbef12204ef88d2ccb03ab3e6d",
+    "scripts/annotate_chart_sources.py": "d0c8c1c98629f67578de8bc266739da825177637b17e1d3612e560dba284054e",
+    "scripts/bootstrap.py": "32a8672967666c488cf33047a7e36cddf866bf5e6f7aff60b81cad8af6fc93c1",
+    "scripts/build_report.py": "a19327801ae37888aff2c258bb3909505a03589e9d561bdbb15a93a4dc7546b2",
+    "scripts/create_contract_fixtures.py": "87f280fea072e0d8d01e33896f4fa8e2d37481bcf856eaa7cd2b6e5e14acb279",
+    "scripts/participant4_demo.py": "e03b167d1041f95de609b6a9ff95e5e452eca684366de9bcc94645e05bc4bbd4",
+    "scripts/prepare_dataset_manifest.py": "2ba4069eacec4234f69d4217173ed931d559119f712e32b46d10ce950efbbcb0",
+    "scripts/project.py": "c7adbdf54c4867d285539f66de32e6e09098601d261bb873219ea6129686faed",
+    "scripts/verify_participant4.py": "6e05797107ad4446c997f4d4a57d63622d9fb014aafbd10f63ae3e70b1a5bad3",
+    "scripts/write_contract_schemas.py": "e9fdeed6528e11a995332aec84d5b6802253ce338bb4f81e615d595c48aad8f5",
+    "src/marketscreener/__init__.py": "32196bc051b91bf701fb6a8c957b85ef24f58e92d4e4e4c67204328669659b54",
+    "src/marketscreener/baseline_export.py": "1c554696482b5095813b4bffeab73bf5ed03bd168413f35ae99ed33161fff0ca",
+    "src/marketscreener/baselines.py": "e4ab40e94ce06c8bc836d1cad159430e84349f30f039e941b6f3ed6079a10c68",
+    "src/marketscreener/cli.py": "ce314fc9f4e4462c3079663292bbb38cfff5d966ca00e591c4888c93ef0b64ce",
+    "src/marketscreener/common.py": "04a7e29fa4d7f03364f8b7d3d870c64c5d9805334bba997641cc7a3c29794704",
+    "src/marketscreener/contracts.py": "6bf09156bb089193cf27831cf580aaf23a6386df7f1943c779c875b6ed078fd4",
+    "src/marketscreener/data/__init__.py": "3eb373494ec3bf9d2344c14ed49abb5bcf34daf6978a2d0cc735895b14d53a45",
+    "src/marketscreener/data/prepare.py": "ee49b5be545452f68c5dbf02438d433b55a367065385589ecb0c7f5e8ca23f4f",
+    "src/marketscreener/evaluation.py": "ce7903399534cb5c09d096cda249ea59d8d81818946f75b1567df4a3d343e1c3",
+    "src/marketscreener/experiment_report.py": "4694a17add5ebc7e6d86ae958880966c353ccfdaefee5cd20e06de0b7614a467",
+    "src/marketscreener/experiments.py": "5f75f690cac429475443d33f167a787308a869a71eaa4bab90ddd885c3ca9ec9",
+    "src/marketscreener/features.py": "b8d58090852ca7b202075d1843f1046e54e0f4f9aa6db04ea3c4d576969c3c32",
+    "src/marketscreener/metrics.py": "5b0f5087b5d9d42d76d4998f6018528e31e5bb0218300dc8ad759a8a3758aa07",
+    "src/marketscreener/model_bundle.py": "16103f32c6361d9f315bd4fcf8137c7ac51eb4354dd26a71ea1e4077e93b9600",
+    "src/marketscreener/predict.py": "c750ea55853df4ce5c828adbdc469cdc53c46710805c7259964c642779202660",
+    "src/marketscreener/readiness.py": "b85186deadb41747767630cf615e874b74a300aa924e1b7bb5eb92ffdb8c5329",
+    "src/marketscreener/receiver.py": "0aabd9f48a0f653fd74c453e3986db25fac0d77e8b98520163e426dd861fd612",
+    "src/marketscreener/records.py": "9945bb89fde3814c41d652fa811f9e263e515bcca5ea39846ed35daae9986337",
+    "src/marketscreener/release.py": "b10d48688f2d3710d25fb30bcf0c9dd84c938481cce0d00b3867d4a976cbed25",
+    "src/marketscreener/service.py": "b2de24770477880b4a474fd9c422e707b8fb9a7e4bcdae84e86bacc1947148f5",
+    "src/marketscreener/splits.py": "8db218e4b9b45d5cb336a1a1a1aed634d7a16c91e02418ec96328d707d739967",
+    "src/marketscreener/train.py": "f2e08fba0624d987f7f5ec4be8fbcd4b3687ceab89b8dccd488f8085bff30f60",
+    "src/marketscreener/training_data.py": "aa3a3eafa5321d1e7f05927a0423f5916e0c3ebb4c14613f4caba5e6558fde76"
+  },
+  "feature_schema_version": "direction-features-v1",
+  "label_definition_version": "direction-labels-v1"
+}
