@@ -24,7 +24,7 @@ class CliTests(unittest.TestCase):
             first=self.run_cli(*arguments)
             self.assertEqual(first.returncode,0,first.stderr)
             self.assertTrue((Path(directory)/"evaluation.json").is_file())
-            self.assertIn("искусственных",(Path(directory)/"evaluation.md").read_text())
+            self.assertIn("искусственных",(Path(directory)/"evaluation.md").read_text(encoding="utf-8"))
             self.assertEqual(self.run_cli(*arguments).returncode,2)
 
     def test_final_holdout_requires_release_before_reading_labels(self):
