@@ -33,7 +33,6 @@ venv/
 /reports/validation/
 /reports/reproduction.json
 /reports/readiness.json
-/reports/holdout-ledger.jsonl
 *.egg-info/
 /build/
 /dist/

@@ -1,14 +1,14 @@
 {
   "passed": true,
   "error": null,
-  "checked_at_utc": "2026-12-14T13:42:17.727735Z",
+  "checked_at_utc": "2026-12-15T16:16:17.398895Z",
   "scope": "internal contract and local test receiver; external MarketScreener API not verified",
   "artifact_sha256": "8ec512305094150a31c0535acb4be8751ac76194c40abb3610f1089645e98881",
   "model_version": "direction-v1",
   "feature_schema_version": "direction-features-v1",
   "label_definition_version": "direction-labels-v1",
   "request_schema_version": "1.0.0",
-  "prediction_schema_version": "1.0.0",
+  "prediction_schema_version": "1.1.0",
   "absolute_tolerance": 1e-10,
   "real_windows_checked": 23,
   "windows_compared_with_offline_csv": 20,
@@ -23,8 +23,9 @@
     "missing_candle": "passed",
     "nan_and_wrong_shape": "passed",
     "swapped_columns": "passed",
-    "missing_or_broken_model": "passed"
+    "missing_or_broken_model": "passed",
+    "customer_envelope": "passed"
   },
-  "git_commit": "436ace3b13e2446c01ea44216c76fe9b15c34d4e",
-  "python": "3.12.16"
+  "git_commit": "687d0eb670591163458a9e707565438135f7da38",
+  "python": "3.12.12"
 }

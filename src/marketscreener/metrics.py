@@ -23,7 +23,7 @@ class Metrics:
         self.total = self.covered = 0
         self.confidence_sum = self.brier_sum = self.log_loss_sum = 0.0
         self.max_delay_ms = max_delay_minutes * MINUTE_MS
-        self.true_events = self.predicted_events = self.matched_events = 0
+        self.true_events = self.predicted_events = self.matched_events = self.wrong_state_events = 0
         self.delay_hist = Counter()
         self.true_run_hist = Counter()
         self.pred_run_hist = Counter()
@@ -81,6 +81,7 @@ class Metrics:
                     self.pred_run_hist[self.pred_run] += 1
                     self.pred_run = 0
                     self.predicted_events += 1
+                    self.wrong_state_events += predicted_class != label.label
                     for i in range(len(self.pending_events) - 1, -1, -1):
                         ts, target = self.pending_events[i]
                         if target == predicted_class:
@@ -154,6 +155,8 @@ class Metrics:
                 "matched_switches": self.matched_events,
                 "false_switches": self.predicted_events - self.matched_events,
                 "false_switch_rate": divide(self.predicted_events - self.matched_events, self.predicted_events),
+                "wrong_state_switches": self.wrong_state_events,
+                "wrong_state_switch_rate": divide(self.wrong_state_events, self.predicted_events),
                 "missed_switches": self.true_events - self.matched_events,
                 "missed_switch_rate": divide(self.true_events - self.matched_events, self.true_events),
                 "mean_detection_delay_minutes": divide(sum(delay * n for delay, n in self.delay_hist.items()), self.matched_events),

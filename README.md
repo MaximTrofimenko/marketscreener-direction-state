@@ -5,6 +5,10 @@
 Команда включает роли тимлида, подготовки данных, разработки признаков,
 моделирования, сервиса и основного докладчика.
 
+> В ветке `AV_market_screener` исходники изменены после выпуска `direction-v1`, поэтому
+> `verify-release` здесь не проходит. Релиз проверять в `main`. Что изменилось:
+> [исправления по ревью](reports/review-fixes.md).
+
 ## Быстрый запуск
 
 Python 3.12, проверенная версия 3.12.16. CPU, без GPU.
@@ -49,6 +53,8 @@ PYTHONPATH=src python -m marketscreener.service --now 2026-10-17T12:01:00Z
 curl http://127.0.0.1:8080/health
 curl http://127.0.0.1:8080/ready
 curl -X POST http://127.0.0.1:8080/predict --data-binary @fixtures/contracts/ready-request.json
+# То же окно в формате заказчика model-window-64x6-v1:
+curl -X POST http://127.0.0.1:8080/predict --data-binary @fixtures/contracts/market-request.json
 ```
 
 Публичный запрос — искусственное окно TEST_A. Для реальных окон используйте
@@ -87,11 +93,13 @@ python scripts/project.py evaluate --labels data/derived/labels.csv --prediction
 
 ## Материалы
 
-- [Итоговый отчёт](docs/project-report.md), Word/PDF в `deliverables/`.
+- [Итоговый отчёт](docs/project-report.md), Word/PDF в `deliverables/`. Презентация там же готовым файлом:
+  `scripts/build_presentation.mjs` требует среду автора и на другом компьютере не запускается.
 - [Результаты модели на validation](reports/model-card.md).
 - [Сводка финальной оценки](reports/final-evaluation.md).
 - [Состояние задач всей команды](docs/team-status.md).
 - [Текст доклада](docs/defense-script.md), [вопросы и ответы](docs/defense-qa.md).
+- [Исправления по ревью и сглаживание](reports/review-fixes.md).
 - [Передача и комплект сдачи](docs/handoff.md).
 - [Контракты](docs/contracts.md), [метрики](docs/metrics.md), [временная валидация](docs/temporal-validation.md).
 - [Задачи участников 1–6](docs/tasks/participant-1.md).

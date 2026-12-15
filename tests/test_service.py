@@ -45,7 +45,7 @@ def check_result_shape(test, result):
     """Validate the actual schema as well as semantic OK/refusal rules."""
     VALIDATOR.validate(result)
     test.assertEqual(set(result), set(SCHEMA["required"]))
-    test.assertEqual(result["schema_version"], "1.0.0")
+    test.assertEqual(result["schema_version"], "1.1.0")
     test.assertIn(result["status"], SCHEMA["properties"]["status"]["enum"])
     test.assertTrue(result["processing_id"] and result["model_version"])
     if result["status"] == "OK":
@@ -210,7 +210,7 @@ class ServiceTests(unittest.TestCase):
         text = "\n".join(logs.output)
         self.assertIn(result["processing_id"], text)
         allowed = {"event", "processing_id", "duplicate", "symbol", "window_end_timestamp",
-                   "model_version", "status", "reason", "duration_ms"}
+                   "model_version", "status", "reason", "duration_ms", "outcome"}
         for line in logs.output:
             event = json.loads(line.split(":", 2)[2])
             self.assertLessEqual(set(event), allowed)
@@ -334,9 +334,8 @@ class HttpTests(unittest.TestCase):
         def wrong_lookback(r): r["lookbackSteps"] = 32
         def bad_generated(r): r["generatedAt"] = None
         def extra_field(r): r["unexpected"] = True
-        def bad_last_symbol(r): r["items"].append(dict(r["items"][0], symbol=" "))
         for mutate in (duplicate_at_end, swapped_columns, wrong_timeframe, wrong_lookback,
-                       bad_generated, extra_field, bad_last_symbol):
+                       bad_generated, extra_field):
             with self.subTest(mutate=mutate.__name__):
                 request = load_json(ROOT / "fixtures/contracts/ready-request.json")
                 mutate(request)

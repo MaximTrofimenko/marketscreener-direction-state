@@ -131,6 +131,32 @@ def write_segment(writer, history_writer, symbol, segment, segment_id, lookback,
                          str(eligible).lower(), reason))
 
 
+def label_definition(horizon, deadband, persistence):
+    return {"status": "frozen", "version": "direction-labels-v1",
+            "method": "fixed_horizon_return_and_persistence",
+            "horizon_bars": horizon,
+            "deadband": {"method": "absolute_return", "parameters": {"fraction": deadband}},
+            "persistence": {"method": "fraction_of_future_closes_on_same_side",
+                            "fraction": persistence},
+            "formula": "r = close[t+H]/close[t] - 1; BUY if r > d and >= p of next H closes > close[t]; SELL if r < -d and >= p of next H closes < close[t]; otherwise NEUTRAL",
+            "timestamp_semantics": "bar_open_utc_ms",
+            "label_available_timestamp": "timestamp of last future candle + 60000",
+            "future_data_allowed_for_labels_only": True,
+            "parameter_selection_splits": ["train", "validation"],
+            "exclude_incomplete_future": True, "exclude_gaps": True,
+            "owner": "participant_2"}
+
+
+def check_frozen(path, definition):
+    """Other label parameters need a new version, they must not overwrite frozen v1."""
+    if path.exists():
+        current = json.loads(path.read_text(encoding="utf-8"))
+        if (current.get("status") == "frozen" and current.get("version") == definition["version"]
+                and current != definition):
+            raise ValueError(f"Параметры отличаются от замороженной разметки {definition['version']}. "
+                             "Нужна новая версия, файлы не изменены")
+
+
 def prepare(config_path):
     config = json.loads(config_path.read_text(encoding="utf-8"))
     raw = (ROOT / config["raw_directory"]).resolve()
@@ -144,6 +170,9 @@ def prepare(config_path):
     persistence = float(config["persistence_fraction"])
     if lookback != 64 or horizon < 1 or deadband < 0 or not 0.5 < persistence <= 1:
         raise ValueError("Неверные параметры разметки")
+    definition = label_definition(horizon, deadband, persistence)
+    definition_path = ROOT / config["label_definition"]
+    check_frozen(definition_path, definition)
     checksums = read_checksums(checksums_path)
     paths = sorted(raw.glob("*/*.csv"))
     actual = {path.relative_to(package).as_posix() for path in paths}
@@ -189,20 +218,6 @@ def prepare(config_path):
                 segment_start = index
     temporary.replace(output)
     history_temporary.replace(history_output)
-    definition = {"status": "frozen", "version": "direction-labels-v1",
-                  "method": "fixed_horizon_return_and_persistence",
-                  "horizon_bars": horizon,
-                  "deadband": {"method": "absolute_return", "parameters": {"fraction": deadband}},
-                  "persistence": {"method": "fraction_of_future_closes_on_same_side",
-                                  "fraction": persistence},
-                  "formula": "r = close[t+H]/close[t] - 1; BUY if r > d and >= p of next H closes > close[t]; SELL if r < -d and >= p of next H closes < close[t]; otherwise NEUTRAL",
-                  "timestamp_semantics": "bar_open_utc_ms",
-                  "label_available_timestamp": "timestamp of last future candle + 60000",
-                  "future_data_allowed_for_labels_only": True,
-                  "parameter_selection_splits": ["train", "validation"],
-                  "exclude_incomplete_future": True, "exclude_gaps": True,
-                  "owner": "participant_2"}
-    definition_path = ROOT / config["label_definition"]
     definition_path.write_text(json.dumps(definition, ensure_ascii=False, indent=2) + "\n",
                                encoding="utf-8")
     audit["hash_checks"] = {"all_match": True, "files_verified": audit["files"]}

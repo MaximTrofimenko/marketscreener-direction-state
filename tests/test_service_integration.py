@@ -41,7 +41,7 @@ COLUMNS = ["rd_value", "open", "high", "low", "close", "volume"]
 SCENARIOS = ["replay_windows_match_offline", "dataset_windows_match_offline", "http_end_to_end",
              "receiver_no_duplicates_after_restart", "stale_window", "warmup_window",
              "time_gap", "missing_candle", "nan_and_wrong_shape", "swapped_columns",
-             "missing_or_broken_model"]
+             "missing_or_broken_model", "customer_envelope"]
 
 
 def missing_requirement():
@@ -223,6 +223,19 @@ class ServiceIntegrationTests(unittest.TestCase):
             self.assertEqual(stored[0][field], result[field], field)
         self.passed["receiver_no_duplicates_after_restart"] = True
 
+    def test_customer_envelope(self):
+        """The same real windows in the customer's model-window-64x6-v1 envelope."""
+        for case in self.replay:
+            request, item = case["request"], case["request"]["items"][0]
+            envelope = {"contractVersion": "model-window-64x6-v1", "timeframe": "1m", "lookbackSteps": 64,
+                        "featureColumns": COLUMNS, "generatedAt": request["generatedAt"], "items": [{
+                            "symbol": item["symbol"], "state": "READY", "reason": None, "pointsCollected": 64,
+                            "expectedPoints": 64, "windowStartTimestamp": item["windowStartTimestamp"],
+                            "windowEndTimestamp": item["windowEndTimestamp"], "features": item["features"]}]}
+            result, native = (self.run_one(r, case["now_ms"]) for r in (envelope, request))
+            self.assertEqual((result["status"], result["probabilities"]), ("OK", native["probabilities"]))
+        self.passed["customer_envelope"] = True
+
     def test_stale_window(self):
         request, now_ms = self.first_case()
         result = self.run_one(request, now_ms + 121_000)
@@ -311,7 +324,7 @@ def write_report(cls, error=None):
         "feature_schema_version": bundle.get("feature_schema_version"),
         "label_definition_version": bundle.get("label_definition_version"),
         "request_schema_version": "1.0.0",
-        "prediction_schema_version": "1.0.0",
+        "prediction_schema_version": "1.1.0",
         "absolute_tolerance": TOLERANCE,
         "real_windows_checked": cls.windows_checked,
         "windows_compared_with_offline_csv": cls.offline_csv_windows,

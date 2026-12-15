@@ -10,6 +10,17 @@ from .common import MINUTE_MS, ValidationError, require_int, utc_ms
 FEATURE_COLUMNS = ["rd_value", "open", "high", "low", "close", "volume"]
 
 
+def valid_symbol(symbol) -> bool:
+    return isinstance(symbol, str) and bool(symbol) and symbol == symbol.strip()
+
+
+def _finite(value) -> bool:
+    try:
+        return math.isfinite(value)
+    except OverflowError:  # an integer too large for float
+        return False
+
+
 def validate_envelope(payload, *, now_ms=None):
     """Validate batch headers and identities before inference or delivery can begin."""
     if not isinstance(payload, dict):
@@ -36,8 +47,8 @@ def validate_envelope(payload, *, now_ms=None):
         if not isinstance(item, dict):
             raise ValidationError("Each item must be an object")
         symbol = item.get("symbol")
-        if not isinstance(symbol, str) or not symbol or symbol != symbol.strip():
-            raise ValidationError("Item symbol must be a nonempty unpadded string")
+        if not valid_symbol(symbol):
+            continue  # refused per item in validate_request, the other windows are still processed
         # Invalid bounds still get a per-window INVALID response; they may be unhashable.
         key = symbol, repr(item.get("windowEndTimestamp"))
         if key in seen:
@@ -53,6 +64,8 @@ def validate_request(payload, *, now_ms=None, max_age_ms=120_000):
     for item in payload["items"]:
         if not isinstance(item, dict) or set(item) != fields:
             raise ValidationError(f"Item fields must be exactly {sorted(fields)}")
+        if not valid_symbol(item["symbol"]):
+            raise ValidationError("Item symbol must be a nonempty unpadded string")
         if item["state"] not in ("READY", "WARMUP", "STALE", "INVALID") or not isinstance(item["reason"], str):
             raise ValidationError("Invalid input state or reason")
         if not isinstance(item["timestamps"], list) or not isinstance(item["features"], list):
@@ -75,7 +88,7 @@ def validate_request(payload, *, now_ms=None, max_age_ms=120_000):
         for row in item["features"]:
             if not isinstance(row, list) or len(row) != 6:
                 raise ValidationError("Each feature row must contain exactly 6 values")
-            if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in row):
+            if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not _finite(v) for v in row):
                 raise ValidationError("Feature values must be finite numbers")
             rd, op, hi, lo, cl, volume = row
             if min(op, hi, lo, cl) <= 0 or hi < max(op, lo, cl) or lo > min(op, hi, cl) or volume < 0:

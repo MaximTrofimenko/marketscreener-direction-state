@@ -114,13 +114,33 @@ def publish(root, config, validation, manifest, model, records, probe):
             (stage / path).parent.mkdir(exist_ok=True)
             shutil.copyfile(root / path, stage / path)
         card = _evaluate_model(root, stage, config, validation, manifest, model, records, probe)
-        for source in stage.rglob("*"):
-            relative = source.relative_to(stage)
-            if source.is_file() and relative.as_posix() not in inputs:
-                target = root / relative
-                target.parent.mkdir(parents=True, exist_ok=True)
-                source.replace(target)
+        relatives = [path.relative_to(stage) for path in sorted(stage.rglob("*")) if path.is_file()]
+        with TemporaryDirectory(dir=scratch) as backup:
+            replace_all(stage, root, [r for r in relatives if r.as_posix() not in inputs], Path(backup))
     return card
+
+
+def replace_all(stage, root, relatives, backup):
+    """Move all files or none: on any error the previous files return to their places."""
+    saved, placed = [], []
+    try:
+        for relative in relatives:
+            target = root / relative
+            if target.exists():
+                (backup / relative).parent.mkdir(parents=True, exist_ok=True)
+                target.replace(backup / relative)
+                saved.append(relative)
+        for relative in relatives:
+            target = root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            (stage / relative).replace(target)
+            placed.append(relative)
+    except OSError:
+        for relative in placed:
+            (root / relative).unlink()
+        for relative in saved:
+            (backup / relative).replace(root / relative)
+        raise
 
 
 def _evaluate_model(root, stage, config, validation, manifest, model, records, probe):

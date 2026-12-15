@@ -59,9 +59,28 @@ featureColumns, generatedAt и items. READY содержит 64 строки п�
 к новым: rd_value, open, high, low, close, volume.
 
 Во внутреннем формате передаются реальные timestamps каждой точки для проверки
-разрывов. Если API их не предоставляет, адаптер должен получить подтверждённые
-времена у источника. Нельзя арифметически восстановить timestamps и на этом
-основании объявить окно непрерывным.
+разрывов. API заказчика их не передаёт. Заказчик 15.12.2026 подтвердил, что READY-окно
+непрерывно и timestamp[i] = windowStartTimestamp + i × 60000.
+
+### Конверт заказчика
+
+`POST /predict` принимает и конверт `model-window-64x6-v1`. Его распознаёт поле
+`contractVersion`, преобразует `market_api.py`.
+
+| Поле заказчика | Внутреннее поле |
+| --- | --- |
+| contractVersion | schema_version |
+| pointsCollected, expectedPoints | pointsCount |
+| reason = null у READY | reason = "" |
+| нет | timestamps, вычисляются по формуле выше |
+
+Адаптер принимает READY, только если windowEndTimestamp − windowStartTimestamp равно
+63 минутам. Причины WARMUP сохраняются в ответе, `stale_data` даёт статус STALE.
+Лишние поля разрешены. Ошибка в одном элементе не останавливает остальные.
+
+Ещё не подтверждено: windowEndTimestamp считается временем открытия последней свечи.
+У заказчика окно устаревает через 15 минут, у сервиса через 120 секунд: прогноз
+рассчитан на 10 минут вперёд.
 
 windowEndTimestamp соответствует исходному timestamp последней свечи. Её закрытие
 и as_of наступают через минуту. READY допускается к инференсу только после
@@ -73,6 +92,14 @@ schemas/prediction.schema.json описывает один результат. �
 порядок классов, confidence — их максимум. Это оценка модели, её калибровка
 автоматически не подтверждается. Сохраняются время окна, as_of, версии и processing_id.
 Ключ идемпотентности: symbol, timeframe, windowEndTimestamp, model_version.
+
+Версия 1.1.0 добавила список `warnings`. Предупреждение не отменяет прогноз:
+
+| Значение | Смысл |
+| --- | --- |
+| unknown_symbol | Инструмента не было в train |
+| feature_out_of_train_range:имя | Признак вне границ train |
+| low_confidence | Уверенность ниже `low_confidence_threshold` |
 
 Платформенные signal, rating, price, source и транспорт заполняются адаптером
 после подтверждения внешнего контракта.

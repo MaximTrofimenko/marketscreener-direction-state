@@ -19,11 +19,12 @@
     "class_name",
     "probabilities",
     "confidence",
-    "reason"
+    "reason",
+    "warnings"
   ],
   "properties": {
     "schema_version": {
-      "const": "1.0.0"
+      "const": "1.1.0"
     },
     "symbol": {
       "type": "string",
@@ -133,6 +134,14 @@
     },
     "reason": {
       "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
     }
   },
   "allOf": [
@@ -186,6 +195,9 @@
           },
           "reason": {
             "minLength": 1
+          },
+          "warnings": {
+            "maxItems": 0
           }
         }
       }

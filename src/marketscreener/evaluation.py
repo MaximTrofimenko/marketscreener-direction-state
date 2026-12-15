@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import hashlib
 from collections import Counter
-from pathlib import Path
 
 from .common import CLASSES, ValidationError, iso_ms, load_json, sha256_file, utc_now
 from .metrics import Metrics
@@ -123,6 +122,13 @@ def markdown_report(report):
         f1 = m["covered"]["macro_f1"]
         f1_text = f"{f1:.4f}" if f1 is not None else "нет ответов"
         lines.append(f"| {name} | {m['expected_examples']} | {m['coverage']:.2%} | {f1_text} | {m['end_to_end']['accuracy_with_missing_as_wrong']:.4f} |")
+    lines += ["", "| Вариант | Смены прогноза | Ложные по правилу 10 минут | В неверное на эту минуту состояние |",
+              "| --- | ---: | ---: | ---: |"]
+    for name, result in report["results"].items():
+        changes = result["overall"]["state_changes"]
+        rates = [f"{value:.2%}" if value is not None else "нет смен"
+                 for value in (changes["false_switch_rate"], changes["wrong_state_switch_rate"])]
+        lines.append(f"| {name} | {changes['predicted_switches']} | {rates[0]} | {rates[1]} |")
     lines += ["", "Показатели по дням, инструментам, классам, переключениям и диагностическим статусам сохранены в evaluation.json.",
               "Отсутствующие ответы учитываются в покрытии и сквозной оценке. Macro F1 считается только по полученным прогнозам; при разном покрытии он не является самостоятельным доказательством преимущества.", ""]
     return "\n".join(lines)

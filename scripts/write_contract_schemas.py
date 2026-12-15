@@ -39,7 +39,7 @@ def main():
                       "featureColumns":{"const":columns},"generatedAt":{"type":"string","format":"date-time"},
                       "items":{"type":"array","minItems":1,"items":item}}})
     props={
-        "schema_version":{"const":"1.0.0"},"symbol":{"type":"string","minLength":1},"timeframe":{"const":"1m"},
+        "schema_version":{"const":"1.1.0"},"symbol":{"type":"string","minLength":1},"timeframe":{"const":"1m"},
         "window_end_timestamp":nullable_timestamp,"as_of_timestamp":nullable_timestamp,"generated_at":{"type":"string","format":"date-time"},
         "model_version":{"type":"string","minLength":1},"feature_schema_version":{"type":"string","minLength":1},
         "label_definition_version":{"type":"string","minLength":1},"processing_id":{"type":"string","minLength":1},
@@ -47,13 +47,14 @@ def main():
         "prediction":{"type":["integer","null"],"enum":[-1,0,1,None]},
         "class_name":{"enum":["SELL_HOLD","NEUTRAL","BUY_HOLD",None]},
         "probabilities":{"anyOf":[{"type":"array","minItems":3,"maxItems":3,"items":{"type":"number","minimum":0,"maximum":1}},{"type":"null"}]},
-        "confidence":{"type":["number","null"],"minimum":0,"maximum":1},"reason":{"type":"string"}}
+        "confidence":{"type":["number","null"],"minimum":0,"maximum":1},"reason":{"type":"string"},
+        "warnings":{"type":"array","uniqueItems":True,"items":{"type":"string","minLength":1}}}
     save("schemas/prediction.schema.json",{
         "$schema":"https://json-schema.org/draft/2020-12/schema","title":"MarketScreener internal prediction v1",
         "type":"object","additionalProperties":False,"required":list(props),"properties":props,
         "allOf":[{"if":{"properties":{"status":{"const":"OK"}}},
                    "then":{"properties":{"window_end_timestamp":timestamp,"as_of_timestamp":timestamp,"prediction":{"type":"integer"},"class_name":{"type":"string"},"probabilities":{"type":"array"},"confidence":{"type":"number"}}},
-                   "else":{"properties":{"prediction":{"type":"null"},"class_name":{"type":"null"},"probabilities":{"type":"null"},"confidence":{"type":"null"},"reason":{"minLength":1}}}}]})
+                   "else":{"properties":{"prediction":{"type":"null"},"class_name":{"type":"null"},"probabilities":{"type":"null"},"confidence":{"type":"null"},"reason":{"minLength":1},"warnings":{"maxItems":0}}}}]})
     save("templates/feature-schema.template.json",{
         "status":"draft","version":"direction-features-v1","lookback_steps":64,"input_columns":columns,
         "features":[],"normalization":{"method":None,"fit_on":"train_only","stored_with_model":True},

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -98,20 +99,28 @@ def _evaluate(args):
             "examples": report["results"]["model"]["overall"]["expected_examples"]}
 
 
+def skipped_tests(output):
+    """Number of skipped tests from the unittest summary, for example 'OK (skipped=3)'."""
+    found = re.findall(r"^(?:OK|FAILED) \(.*?skipped=(\d+)", output, re.MULTILINE)
+    return int(found[-1]) if found else 0
+
+
 def _reproduce(args):
     env = dict(os.environ)
     env["PYTHONPATH"] = str(ROOT / "src")
+    env["PYTHONUTF8"] = "1"
     env["CUDA_VISIBLE_DEVICES"] = ""
     command = [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"]
-    result = subprocess.run(command, cwd=ROOT, env=env, text=True, capture_output=True)
+    result = subprocess.run(command, cwd=ROOT, env=env, text=True, encoding="utf-8", capture_output=True)
     checks = [{"id": "participant_1_tests", "returncode": result.returncode,
+               "skipped_tests": skipped_tests(result.stderr),
                "stdout": result.stdout, "stderr": result.stderr}]
     pending = readiness(ROOT, ROOT / "configs/pipeline.json")
     passed = result.returncode == 0
     if args.mode == "full" and passed and pending["full_pipeline_ready"]:
         for step in pending["steps"]:
             cmd = [part.replace("{python}", sys.executable) for part in step["command"]]
-            run = subprocess.run(cmd, cwd=ROOT, env=env, text=True, capture_output=True)
+            run = subprocess.run(cmd, cwd=ROOT, env=env, text=True, encoding="utf-8", capture_output=True)
             checks.append({"id": step["id"], "returncode": run.returncode,
                            "stdout": run.stdout, "stderr": run.stderr})
             if run.returncode:

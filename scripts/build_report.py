@@ -9,7 +9,7 @@ from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.shared import Inches, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = 'https://github.com/MaximTrofimenko/marketscreener-direction-state/blob/codex/final-delivery/'
+REPO = 'https://github.com/MaximTrofimenko/marketscreener-direction-state/blob/main/'
 
 
 def inline(p, value):
