@@ -7,7 +7,7 @@
 
 > В ветке `AV_market_screener` исходники изменены после выпуска `direction-v1`, поэтому
 > `verify-release` здесь не проходит. Релиз проверять в `main`. Что изменилось:
-> [исправления по ревью](reports/review-fixes.md).
+> [исправления по ревью](reports/review-fixes.md). Изменения этой ветки созданы by AVCyber.
 
 ## Быстрый запуск
 

@@ -1,5 +1,7 @@
 # Сравнение моделей по типам ошибок
 
+Создано by AVCyber.
+
 Дата: 15.12.2026. Данные: validation, 17–21 октября, 1 600 697 окон. Test не использовался.
 Повторить: `analysis/av_review/01_cache_features.py`, затем `07_error_costs.py`.
 

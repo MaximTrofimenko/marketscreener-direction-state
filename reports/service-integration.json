@@ -26,6 +26,6 @@
     "missing_or_broken_model": "passed",
     "customer_envelope": "passed"
   },
-  "git_commit": "687d0eb670591163458a9e707565438135f7da38",
+  "git_commit": "b214833e9c96d548b1f541146533dd39f1f46582",
   "python": "3.12.12"
 }
