@@ -2,8 +2,9 @@
 
 Сервис принимает окно из 64 закрытых минутных свечей во внутреннем формате
 ([схема запроса](../schemas/input.schema.json)) и возвращает прогноз по
-[схеме ответа](../schemas/prediction.schema.json). Внешний API MarketScreener
-пока не подтверждён, поэтому проверен только внутренний контракт и локальный получатель.
+[схеме ответа](../schemas/prediction.schema.json). Получение окон внешнего API
+MarketScreener проверено 19 декабря 2026 года: 11 окон дали 11 прогнозов OK.
+Доставка результатов остаётся локальной; доступ заказчика разрешает только GET и HEAD.
 
 ```
 запрос -> validate_request (участник 1) -> predict_ready (участник 4)
@@ -87,6 +88,17 @@ PYTHONPATH=src .venv/bin/python -m marketscreener.receiver
 
 ## Проверки
 
+Получить текущие окна API и посчитать прогнозы без запуска HTTP-сервера:
+
+```sh
+PYTHONPATH=src .venv/bin/python -m integrations.market_api
+```
+
+Клиент использует тот же `Service.process`, загружает готовую модель, сохраняет
+отказы для WARMUP/STALE/INVALID и применяет текущие часы. Учётные данные вводятся
+в терминале или берутся из экспортированных переменных окружения. Подробнее:
+[подключение API](../integrations/README.md).
+
 ```sh
 .venv/bin/python -m pip install -r requirements-test.txt
 PYTHONPATH=src .venv/bin/python -m unittest tests.test_service -v
@@ -110,7 +122,7 @@ SHA-256 в `configs/service.json`, перезапустить сервис и с
 
 ## Ограничения и открытые вопросы
 
-- Только внутренний контракт; транспорт и поля платформы (signal, rating, price, source)
-  добавит отдельный адаптер после получения спецификации API.
+- Чтение API заказчика подключено через интеграционный модуль. Отправка прогнозов
+  заказчику и поля платформы (signal, rating, price, source) ещё не согласованы.
 - При отсутствии модели версии в ответе берутся из `manifests/model-manifest.json`.
 - Отказы возвращаются клиенту и пишутся в журнал, получатель хранит только OK.

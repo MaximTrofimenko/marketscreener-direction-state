@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "api_url": "https://ms.2eng.ru/api/ml/ds/feature-windows?contractVersion=model-window-64x6-v1&lookbackSteps=64&readyOnly=true",
+  "http_statuses": {
+    "HEAD": 200,
+    "GET": 200
+  },
+  "received_at_utc": "2026-12-19T06:57:50.520530+00:00",
+  "contract_version": "model-window-64x6-v1",
+  "api_generated_at": "2026-12-19T06:57:50.059Z",
+  "items": 11,
+  "input_states": {
+    "READY": 11
+  },
+  "prediction_statuses": {
+    "OK": 11
+  },
+  "refusal_statuses": {},
+  "class_counts": {
+    "NEUTRAL": 3,
+    "BUY_HOLD": 3,
+    "SELL_HOLD": 5
+  },
+  "window_age_at_generation_seconds": [
+    50.059,
+    50.059
+  ],
+  "rd_observation_modes": {
+    "observed": 704
+  },
+  "rd_versions": {
+    "rd-minute-close-v1": 704
+  },
+  "rd_availability_delay_after_close_seconds": [
+    16.815,
+    21.001
+  ],
+  "readiness": {
+    "ready": true,
+    "reason": "",
+    "model_version": "direction-v1",
+    "feature_schema_version": "direction-features-v1",
+    "label_definition_version": "direction-labels-v1",
+    "artifact_sha256": "8ec512305094150a31c0535acb4be8751ac76194c40abb3610f1089645e98881"
+  },
+  "clock": "actual local clock; no replay override",
+  "predictions_sent_to_customer_api": false,
+  "passed": true,
+  "base_commit": "eb84fba075f52612333c1988a14da1e1f53091cb",
+  "response_sha256": "4257a1fc6a442ba789352edced082c84fe49f64d3a224a9094ad6f0390fe74a1",
+  "receiver_saved_results": 11,
+  "tests": {
+    "discovered": 137,
+    "passed": 126,
+    "skipped": 11,
+    "failures": 0,
+    "new_api_tests_passed": 17,
+    "skip_reason": "private artifacts/validation-replay.json not present in this checkout"
+  },
+  "frozen_model_sources_unchanged": true,
+  "scope": "technical compatibility of one live batch; no live accuracy evaluation; no customer-side publication"
+}
